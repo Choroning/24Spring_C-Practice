@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-24
+> **Last Updated:** 2026-12-08
 
 ## Table of Contents
 
@@ -192,15 +192,6 @@
 | W15 | 6/10, 6/11 | Applications of functions | [구조체 실습1] student 구조체 (Structure Lab 1: student Structure)<br>[구조체 실습2] Rectangle 구조체 (Structure Lab 2: Rectangle Structure)<br>Theory Homework 6<br>Last lecture |
 | W16 | 6/17, 6/18 | Final Exam | Final exam |
 
-- The planned topics follow the weekly content of the syllabus. The syllabus planned Professionalism as the core competency for weeks 1-3 and Professionalism and Problem Solving for weeks 4-7 and 9-15.
-- The lecture decks are the chapter slides of the textbook, Warming-Up C Programming (2nd edition). Chapter 2 started in week 1 and continued in week 2, Chapter 4 was covered in weeks 3-4, and Chapter 6 in weeks 6-7. The part of Chapter 9 from string pointers on was covered in week 14, and the part of Chapter 10 from enumerations on in week 15.
-- The chapter lab problems were given nine times in all: Chapter 4 (week 4), Chapter 5 selection statements (week 5), Chapter 5 loops (week 6), Chapter 6 (week 7), Chapter 7 (week 10), Chapter 8 Lab 1 (week 11), Chapter 8 Lab 2 (week 12), Chapter 9 (week 13), and Chapter 10 (week 15). Theory homework (solving the textbook exercises) was given once each in weeks 3, 4, 6, 12, 13, and 15.
-- There was no class in week 9. In week 10, Monday (5/6) was a substitute holiday, so the week was given as a recorded lecture and an in-person class on Tuesday, and videos on multidimensional arrays, searching and sorting arrays, and the Chapter 7 lab were provided. Week 12 consisted of no class and Zoom classes, and the 5/20 class was provided as a makeup video.
-- Unlike the progress in the syllabus (arrays in week 9, strings in week 10, pointers in week 11, function calling methods in week 12, structures in weeks 13-14, and applications of functions in week 15), the actual classes followed the textbook chapter order, covering arrays in week 10, pointers in weeks 11-12, strings in weeks 13-14, and structures in weeks 14-15.
-- The midterm exam was held in week 8 and the final exam in week 16, and the lectures ended in week 15.
-- The textbook chapter numbers, Chapters 1-10, correspond to `Ch01`-`Ch10` in this repository, and the lab code numbers in `Coursework` (`Lab04`-`Lab10`) follow the same chapter numbers. The units are listed in the [`Lecture-Notes` index](Lecture-Notes/README.md).
-- `Ch11`-`Ch13` are supplementary units on major C topics that neither of the two courses covered, so they do not correspond to any week in the schedule above. The topics of textbook Chapters 11-13, which the classes did not reach (input and output, the preprocessor and separate compilation, and dynamic memory and function pointers), are also treated in these units.
-
 ### Computer Language and Training Ⅰ (DCCS103-03)
 
 | Week | Class Dates (Mon) | Planned Topic | Lecture Decks Covered |
@@ -221,26 +212,6 @@
 | W14 | 6/3 | Ch 10 Structures 1 | 014_컴실습 14주차_문자열포인터_2024 (Week 14: String Pointers) |
 | W15 | 6/10 | Ch 10 Structures 2 | 015_컴실습 15주차_2024 (Week 15)<br>Last lecture |
 | W16 | 6/17 | Final Exam | Final exam |
-
-- The planned topics follow the weekly content of the syllabus, and the chapter numbers are those of the textbook, 문제풀이 중심의 C언어 연습. The syllabus planned Problem Solving as the core competency for weeks 2-13 and Professionalism for weeks 14-15, and states that the progress may be adjusted depending on circumstances.
-- Section 03 met on Mondays at 2 p.m. Week 6 (4/8) was given as an online lecture, and week 10 (5/6) as an online lecture because of a substitute holiday, and recorded lecture videos for the week 5, 6, 7, and 10 decks were provided on Blackboard.
-- Assignments 1-10 were given once each in weeks 2-6 and 9-13.
-- Unlike the syllabus, the actual progress covered functions and arrays in week 10, pointers in week 11, multidimensional arrays and pointers in week 12, strings (textbook Ch 8) in week 13, and string pointers in week 14, and week 15 explained only the theory of structures.
-- The midterm exam was held in week 8 and the final exam in week 16, and the lectures ended in week 15.
-- The weekly decks are summarized in the lab notes (`Concepts_Lab`) of the unit on the same topic. The decks correspond to the lab notes as follows.
-  - Week 1: [Chapter 1](Lecture-Notes/Ch01_Programming-and-C-Language/Concepts_Lab.md), [Chapter 2](Lecture-Notes/Ch02_C-Program-Basics/Concepts_Lab.md)
-  - Week 2: [Chapter 2](Lecture-Notes/Ch02_C-Program-Basics/Concepts_Lab.md)
-  - Week 3: [Chapter 3](Lecture-Notes/Ch03_Data-Types-and-Variables/Concepts_Lab.md)
-  - Week 4: [Chapter 4](Lecture-Notes/Ch04_Operators/Concepts_Lab.md)
-  - Weeks 5-7: [Chapter 5](Lecture-Notes/Ch05_Control-Statements/Concepts_Lab.md)
-  - Week 9: [Chapter 6](Lecture-Notes/Ch06_Functions/Concepts_Lab.md)
-  - Week 10: [Chapter 6](Lecture-Notes/Ch06_Functions/Concepts_Lab.md), [Chapter 7](Lecture-Notes/Ch07_Arrays/Concepts_Lab.md)
-  - Week 11: [Chapter 8](Lecture-Notes/Ch08_Pointers/Concepts_Lab.md)
-  - Week 12: [Chapter 7](Lecture-Notes/Ch07_Arrays/Concepts_Lab.md), [Chapter 8](Lecture-Notes/Ch08_Pointers/Concepts_Lab.md)
-  - Weeks 13-14: [Chapter 9](Lecture-Notes/Ch09_Strings/Concepts_Lab.md)
-  - Week 15: [Chapter 10](Lecture-Notes/Ch10_Structures/Concepts_Lab.md)
-- The Visual Studio installation and usage materials of Week 1, the additional material of Week 2, and the pointer address output setting material of Week 11 set up the development environment, so they are not summarized in the lab notes.
-- Assignments 1-10 correspond to `HW01`-`HW10` in `Coursework`. The assignments are listed in the [`Coursework` index](Coursework/README.md).
 
 ---
 
