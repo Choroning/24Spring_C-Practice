@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-16
 
 ## Table of Contents
 
@@ -162,6 +162,8 @@
 | W14 | 6/3 | Ch 10 Structures 1 | 014_컴실습 14주차_문자열포인터_2024 (Week 14: String Pointers) |
 | W15 | 6/10 | Ch 10 Structures 2 | 015_컴실습 15주차_2024 (Week 15)<br>Last lecture |
 | W16 | 6/17 | Final Exam | Final exam |
+
+`Ch11`-`Ch13` are supplementary units on major C topics that neither course covered, so they correspond to no week in the progress tables above.
 
 ---
 
