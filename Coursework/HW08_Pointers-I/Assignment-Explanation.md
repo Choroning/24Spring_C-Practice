@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Write a function that swaps two of the caller's variables through pointer parameters
@@ -28,8 +28,6 @@
   - [3.1 Problem](#31-problem)
   - [3.2 Solution](#32-solution)
   - [3.3 Output](#33-output)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -290,71 +288,3 @@ Entering 1, 2, and 3 in all six orders always gives `x = 1, y = 2, z = 3`, and `
 ```
 
 > **Caution:** Adding `&` inside `sort3()`, as in `swap(&pa, &pb);`, passes the address of the pointer variable `pa` itself, a value of type `int**`, instead of the value of `pa` (the address of `x`). It does not match the parameter type `int*`, so clang gives the warning `-Wincompatible-pointer-types`, and gcc 16 stops compiling with an error of the same name. If the warning is ignored and `9 -2 5` is entered into the executable built with clang, the result is not sorted, as in `x = 5, y = -2, z = 9`.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:--------|:------------|
-| Swapping with pointers | When `swap(int* a, int* b)` receives the addresses of two variables and exchanges `*a` and `*b` with a temporary variable, the caller's variables change. |
-| Need for a temporary variable | Running `*a = *b;` first loses the original value of `*a`, so one value must be saved in a temporary variable before the swap. |
-| Passing element addresses | `&arrX[i]` is the same address as `arrX + i`, and passing the address of an element lets the function read or change that element. |
-| Output parameter | A pointer parameter through which the function writes its result, like `pZ` of `arrSum()`, is called an output parameter. |
-| Fixed prototype and division of work | With a prototype that has no size parameter, letting the function process one element and the caller repeat avoids tying the function to an array size. |
-| Output format differences | Even with the same results, newlines and the widths of format specifiers can make blank lines, spacing, and trailing spaces differ from the sample run. |
-| Passing addresses on | A pointer parameter already holds an address, so it is passed to another function as it is, as in `swap(pa, pb)`, while `&pa` is the address of the pointer variable itself, a value of type `int**`. |
-| Sorting three values | Going through three steps that compare two neighboring values and swap them puts the three values in ascending order. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Swapping the pointers themselves:** If `void swap2(int *a, int *b) { int *t = a; a = b; b = t; }` is called as `swap2(&x, &y);`, do the values of `x` and `y` change? Explain why.
-
-   <details>
-   <summary>Answer</summary>
-
-   They do not change. `a` and `b` are local variables of `swap2()` that received copies of `&x` and `&y`, so exchanging the values (addresses) of the two pointers does not affect `x` and `y` in `main()`. To change the originals, `*a` and `*b`, the pointed-to values, must be exchanged.
-
-   </details>
-
-2. **Per-element calls:** With the arrays of Section 2, if only `arrSum(&arrX[3], &arrY[3], &arrZ[3]);` is called and the other elements are not, what does `arrZ` contain?
-
-   <details>
-   <summary>Answer</summary>
-
-   `arrZ` was initialized with `{ 0 }`, so all its elements are 0, and after the call only `arrZ[3]` changes to -32 + 6 = -26, giving `{0, 0, 0, -26}`.
-
-   </details>
-
-3. **Processing the whole array:** What is the problem with making one call of `void arrSum(int* pX, int* pY, int* pZ)` process the whole array without changing the prototype?
-
-   <details>
-   <summary>Answer</summary>
-
-   Inside the function, the number of array elements cannot be known from the pointers alone (`sizeof(pX)` is the pointer size), so the size would have to be fixed inside the function, for example at 4. Then the function cannot be used for arrays of other lengths, and passing a shorter array would access memory beyond the array. So when the prototype cannot change, it is safer to process one element per call and repeat in the caller.
-
-   </details>
-
-4. **Tracing the swaps:** If `3 2 1` is entered into the program of Section 3, what are the values of `x`, `y`, and `z` after each step of `sort3()`?
-
-   <details>
-   <summary>Answer</summary>
-
-   In step 1, 3 > 2 is true, so a swap gives (2, 3, 1); in step 2, 3 > 1 is true, so a swap gives (2, 1, 3); and in step 3, 2 > 1 is true, so a swap gives (1, 2, 3). A swap happens in all three steps, and this input is the case with the most swaps.
-
-   </details>
-
-5. **Descending order:** What must change for `sort3()` to sort the three values in descending order?
-
-   <details>
-   <summary>Answer</summary>
-
-   Change `>` to `<` in all three comparisons. Then the smallest value moves to `*pc` through steps 1 and 2, and step 3 places the remaining two values with the larger one first. For example, entering `9 -2 5` gives `x = 9, y = 5, z = -2`.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 문제풀이 중심의 C언어 연습, 김용일과 강문설, Ch 2, 3
 
@@ -45,8 +45,6 @@
   - [8.1 Problem](#81-problem)
   - [8.2 Solution](#82-solution)
   - [8.3 Output and Edge Cases](#83-output-and-edge-cases)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -412,71 +410,3 @@ Unlike Problems 1-3, every format string has a `\n`, so each result is printed o
 - If `vTwo` were 0, `/` and `%` would divide by zero, which is undefined behavior. Check the divisor first if it can be 0.
 - Since C99, integer division truncates toward zero, so if `vOne` were -13, -13 / 3 would be -4 and -13 % 3 would be -1. The sign of the remainder follows the left operand.
 - `%` can be used only with integer types. If a floating-point quotient is needed, cast as in `(double)vOne / vTwo` ([Chapter 3, Section 6.2](../../Lecture-Notes/Ch03_Data-Types-and-Variables/Concepts_Lecture.md#62-explicit-conversion-casting)).
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Build Stages | Source code becomes an executable through preprocessing, compiling, assembling, and linking. |
-| Variables | A variable is a named memory space for storing a value, declared with a data type and a name before use. |
-| Declaration, Assignment, Initialization | Problem 1 assigns with `=` after the declaration, and Problems 2-4 initialize at the declaration. |
-| ASCII Code | ASCII is a 7-bit code that assigns each character an integer code from 0 to 127, and 32-126 are the printable characters. |
-| `%d` and `%c` | For the same integer value, `%d` prints it in decimal and `%c` prints the character with that code. |
-| Field Width and Alignment | `%5d` right-aligns, `%-6d` left-aligns, `%06d` zero-pads, and the width is a minimum width. |
-| Integer Division and Remainder | `/` between `int` values discards the fractional part, `%` gives the remainder, and `%%` prints the character `%`. |
-| Exit Code | Since C99, reaching the end of `main` returns 0, so the exit codes of all four solutions are 0. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **`%d` and `%c`:** What is printed if the initial value in Problem 2 is changed to 48?
-
-   <details>
-   <summary>Answer</summary>
-
-   `val 48의 ASCII에 해당하는 문자: 0` is printed. `%d` prints 48 in decimal, and `%c` prints the digit character `'0'`, whose ASCII code is 48.
-
-   </details>
-
-2. **Field width and alignment:** Write the output of `printf("[%4d][%-4d][%04d]", 7, 7, 7);`.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is `[   7][7   ][0007]`. `%4d` right-aligns in 4 columns with 3 spaces in front, `%-4d` left-aligns with 3 spaces after, and `%04d` fills the 3 leading spaces with 0.
-
-   </details>
-
-3. **Integer division and remainder:** If `vOne` is changed to 17 and `vTwo` to 5 in Problem 4, what are the results on the `/` and `%` lines?
-
-   <details>
-   <summary>Answer</summary>
-
-   They are `17 / 5 = 3` and `17 % 5 = 2`. Integer division discards the fractional part of 3.4, giving 3, and the remainder is 17 - 3 × 5 = 2.
-
-   </details>
-
-4. **`%%`:** What goes wrong if the last `printf` in Problem 4 uses a single `%` instead of `%%`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `printf` interprets `%` as the start of a format specifier, so it tries to read the `% %` in `"%d % %d = %d\n"` as a format specifier. That is not a valid format specifier, so the result is undefined in the C standard. When run on macOS, `% %` is printed as a single `%` and the following `d` remains an ordinary character, so `13 %d = 3` is printed; the format specifiers and arguments fall out of step, and the last argument is not used. clang warns about the unused argument. To print the character `%`, write `%%`.
-
-   </details>
-
-5. **Uninitialized variable:** What is printed if the line `data = 2020;` is deleted from Problem 1?
-
-   <details>
-   <summary>Answer</summary>
-
-   `data` is an uninitialized local variable, so a garbage value is read and the output cannot be predicted. This is undefined behavior, and the compiler may warn that an uninitialized variable is used (Visual Studio may even treat it as a compile error).
-
-   </details>

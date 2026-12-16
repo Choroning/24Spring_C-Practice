@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 문제풀이 중심의 C언어 연습, 김용일과 강문설, Ch 3
 
@@ -31,8 +31,6 @@
   - [4.1 Problem](#41-problem)
   - [4.2 Solution](#42-solution)
   - [4.3 Output and Edge Cases](#43-output-and-edge-cases)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -453,62 +451,3 @@ int main()
 ```
 
 > **Caution:** **Sign of the difference and integer range.** The difference is `target - (drink + bread)`, so it becomes negative when the total exceeds the target. With a target of 1,000,000 won, the last line becomes `목표 매출과   -375000원 만큼 차이납니다.`, which indicates that the target was exceeded only through the sign. Also, with the maximum values the prompts allow (a price of 99,999 won and 9,999 units), the revenue of one item, 999,890,001 won, fits in an `int`, but the sum of three items, 2,999,670,003 won, exceeds the maximum of a 32-bit `int`, 2,147,483,647, and overflows. Use `long long` for large amounts.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:--------|:------------|
-| Printing in bases | `%d`, `%o`, and `%x` print the same integer as decimal, octal, and hexadecimal characters. |
-| The `#` flag | `%#o` adds the prefix `0` and `%#x` adds `0x`, but no `0x` is added when the value is 0. |
-| Unsigned interpretation | `%o` and `%x` interpret the argument as `unsigned int`, so a negative number is printed as a large positive number. |
-| Field width | `%6d` right-aligns in at least 6 columns, and a longer value is not truncated but breaks the alignment. |
-| Precision | `%6.1lf` prints a floating-point value rounded to one decimal place in at least 6 columns. |
-| Floating-point average | Dividing by a floating-point literal, as in `sum / 3.0`, avoids losing the fractional part to integer division. |
-| Free code design | Dividing a program into input, calculation, and output stages combines variables, arithmetic, and formatted output in one program. |
-| Integer overflow | A wider type should be used when products and sums can exceed the 32-bit `int` maximum of 2,147,483,647. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Printing in bases:** Write the output of `printf("%d, %#o, %#x", 255, 255, 255);`.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is `255, 0377, 0xff`. 255 = 3 × 64 + 7 × 8 + 7, so it is 377 in octal, and 255 = 15 × 16 + 15, so it is ff in hexadecimal. The `#` flag adds `0` and `0x`, respectively.
-
-   </details>
-
-2. **Computing the average:** Given `int sum = 7;`, what is wrong with `printf("%6.1lf", sum / 3);`, and how should it be fixed?
-
-   <details>
-   <summary>Answer</summary>
-
-   `sum / 3` is integer division, so the result is the `int` 2. `%lf` expects a `double` argument, so passing an `int` mismatches the format and the argument type and results in undefined behavior, and even with matching types the fractional part is already gone. Writing `sum / 3.0` performs floating-point division and prints `   2.3`.
-
-   </details>
-
-3. **Field width:** Write the outputs of `printf("[%6d]", 42);` and `printf("[%6d]", 1234567);`.
-
-   <details>
-   <summary>Answer</summary>
-
-   They are `[    42]` and `[1234567]`. 42 has 2 characters, so 4 spaces are added in front to make 6 columns. A field width is a minimum width, so 1234567, with 7 characters, is printed in full without truncation.
-
-   </details>
-
-4. **Overflow:** In the program of Problem 3, if all three drink prices are entered as 80,000 won and all sales counts as 9,000 cups, what goes wrong in computing the total drink revenue `drink`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The revenue of one item, 80,000 × 9,000 = 720,000,000 won, fits in an `int`, but the sum of three items, 2,160,000,000 won, is larger than the 32-bit `int` maximum of 2,147,483,647. Signed integer overflow is undefined behavior, and in typical environments a wrong value such as a negative number is printed. `drink` should be declared as `long long`, and the multiplication should also be computed in `long long`.
-
-   </details>

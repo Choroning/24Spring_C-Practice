@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Write a function that computes the sum from 0 to the input, including a negative input
@@ -27,8 +27,6 @@
   - [3.2 Solution Approach](#32-solution-approach)
   - [3.3 Code and Output](#33-code-and-output)
   - [3.4 Edge Cases](#34-edge-cases)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -266,69 +264,3 @@ int getSign(int tmp)
 - **Handling 0:** `getSign(0)` returns 0, so 0 is not counted as positive. Adding 0 leaves the sum unchanged, so changing the condition to `tmp >= 0` gives the same result.
 - **Input with no positive values:** If all 10 values are 0 or less, `sum` stays at its initial value 0 and `-> Sum of positive values: 0` is printed.
 - **Name and return value of the function:** Despite its name, `getSign()` does not return three signs (-1, 0, 1) but only tells whether the value is positive, so it cannot be used as is for a problem that must distinguish 0 from negative values. This problem only needs to pick out positive values, so 1 and 0 suffice.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| `getSum()` | It adds going up from 1 for a positive input and going down from -1 for a negative input, and returns 0 immediately for 0. |
-| Sum formula | The same sum can be computed without a loop as $\frac{n(n+1)}{2}$ for $n \ge 0$ and $\frac{n(1-n)}{2}$ for $n < 0$. |
-| Overflow | With a 32-bit `int`, the sum stays in range only for inputs from -65535 to 65535. |
-| `getSign()` | It returns 1 for a positive value and 0 otherwise, so its return value can be used directly as an `if` condition. |
-| Function prototype | Because the definitions come after `main()`, prototypes must be placed before `main()` for the calls to compile. |
-| Return of `main()` | Since C99, reaching the closing `}` of `main()` is treated as returning 0. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Return values:** In the solution's `getSum()`, what are the return values of `getSum(-1)`, `getSum(0)`, and `getSum(5)`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `getSum(-1)` adds only -1 in the `val < 0` branch, so it is -1; `getSum(0)` is 0 from the `val == 0` branch; and `getSum(5)` is 1 + 2 + 3 + 4 + 5 = 15.
-
-   </details>
-
-2. **Function prototype:** What happens if the line `int getSum(int val);` is deleted from `Q1.c`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The definition of `getSum()` comes after `main()`, so the compiler does not know the function at the point where `main()` calls it. Since C99 has removed implicit declarations from the standard, gcc 14 and later and clang 16 and later report an error, and earlier versions report a warning. Moving the definition before `main()` lets the code compile without a prototype.
-
-   </details>
-
-3. **Overflow:** With a 32-bit `int`, what is the largest positive input for which `getSum()` returns the correct sum?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is 65535. $\frac{65535 \times 65536}{2}$ = 2,147,450,880 is less than the maximum `int` value 2,147,483,647, but entering 65536 makes the sum 2,147,516,416, which exceeds the range.
-
-   </details>
-
-4. **Changing the condition:** If the condition of `getSign()` is changed to `tmp >= 0`, does the output of Problem 2 change?
-
-   <details>
-   <summary>Answer</summary>
-
-   It does not change. 0 is now added as well, but adding 0 does not change the sum, so the printed sum is the same for every input.
-
-   </details>
-
-5. **Sum formula:** Compute the value of `getSum(-3)` with the formula, without a loop.
-
-   <details>
-   <summary>Answer</summary>
-
-   For $n < 0$ the formula is $\frac{n(1-n)}{2}$, so the value is $\frac{(-3)(1-(-3))}{2} = \frac{(-3) \times 4}{2} = -6$.
-
-   </details>

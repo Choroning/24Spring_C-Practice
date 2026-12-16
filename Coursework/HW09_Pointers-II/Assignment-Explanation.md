@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Sort an integer array in ascending order with selection sort and trace the array state at each step
@@ -28,8 +28,6 @@
   - [3.1 Problem](#31-problem)
   - [3.2 Solution](#32-solution)
   - [3.3 Output](#33-output)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -326,61 +324,3 @@ The output is as follows.
 Because four or two spaces are printed before each value, the column spacing differs slightly from the sample run, and no newline is printed after the last line.
 
 > **Note:** Storing the sums in the extra row and column of the same array lets one array handle the whole table, but remember that the average row holds sums, not averages, and must be divided when printed. To store the averages exactly, a separate `double` array is clearer.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:--------|:------------|
-| Selection sort | It repeats $n - 1$ times the step of finding the minimum of the unsorted part and exchanging it with the front of that part, always making $n(n-1)/2$ comparisons. |
-| Skipping needless swaps | If the index of the minimum equals the current position, no swap is needed. |
-| Partial initialization of 2D arrays | Initial values listed without inner braces fill the array in row-major order, and the remaining elements become 0. |
-| 2D array parameters | As in `int arr[][4]`, the row size can be omitted, but the column size must be written to compute element positions. |
-| Parameter names | A name that does not match its meaning makes the code hard to read even when it works, so the row count should be named `rows` and the column count `cols`. |
-| Extra row and column for sums | Accumulating row totals and column sums in an extra column and row initialized to 0 lets one array compute the whole table. |
-| Floating-point division | An integer sum must be divided by a floating-point value such as `5.0` to keep the fractional part. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Tracing selection sort:** When `{5, 1, 4, 2}` is sorted in ascending order by the method of Section 1, write the array state after each step and the number of swaps.
-
-   <details>
-   <summary>Answer</summary>
-
-   At `i = 0`, the minimum 1 (index 1) is swapped with 5, giving `{1, 5, 4, 2}`, and at `i = 1`, the minimum 2 (index 3) is swapped with 5, giving `{1, 2, 4, 5}`. At `i = 2`, the minimum 4 is already in place, so no swap is done. There are 2 swaps in total.
-
-   </details>
-
-2. **Partial initialization:** For `int data[3][4] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };`, find the values of `data[1][3]`, `data[2][1]`, and `data[2][3]`.
-
-   <details>
-   <summary>Answer</summary>
-
-   The array is filled in row-major order, so `data[1][3]` is the 8th value, 8, and `data[2][1]` is the 10th value, 10. There are only 10 initial values, so `data[2][3]` is 0.
-
-   </details>
-
-3. **Column size:** Explain why a parameter that omits the column size, as in `void printMat(int arr[][], int r, int c)`, is not allowed.
-
-   <details>
-   <summary>Answer</summary>
-
-   A 2D array is stored contiguously in row-major order, so the position of `arr[i][j]` is the `i × (column size) + j`-th element from the start address. Without the column size, the compiler cannot compute this position, so only the first dimension (the row size) of a 2D array parameter can be omitted.
-
-   </details>
-
-4. **Sum row:** In the program of Section 3, what is the value of `score[5][4]` just before printing, and what does it mean?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is 427, the sum of the five students' totals 91 + 97 + 83 + 67 + 89; dividing it by 5.0 when printing gives the average total 85.4.
-
-   </details>

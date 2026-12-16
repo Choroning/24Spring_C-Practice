@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 문제풀이 중심의 C언어 연습, 김용일과 강문설, Ch 8
 
@@ -35,8 +35,6 @@
   - [4.1 Problem](#41-problem)
   - [4.2 Solution](#42-solution)
   - [4.3 Output](#43-output)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -428,71 +426,3 @@ D
 The code does not print the second line of the sample run, `Output:`. To match the format, add `printf("Output:\n");` before the loop.
 
 > **Caution:** Because each whitespace character is replaced with a newline, consecutive spaces as in `a  b` produce an empty line between the pieces (three lines: `a`, an empty line, and `b`). To treat consecutive whitespace as one, remember whether the last printed character was a newline and do not print newlines in a row. Also, the loop condition `i < strlen(str)` calls `strlen` again on every iteration, taking $O(n^2)$ time for a string of length $n$, and compares an `int` with a `size_t` (an unsigned integer). It is better to compute the length once before the loop with `size_t len = strlen(str);` or to use `str[i] != '\0'` as the condition.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:--------|:------------|
-| Median | After sorting, the median is the value at index `n / 2` if the number of elements $n$ is odd, and the real number obtained by adding the values at indices `n / 2 - 1` and `n / 2` and dividing by `2.0` if $n$ is even. |
-| Identifying letter case | In ASCII the letters have consecutive codes, so they can be identified by range, as in `'a' <= c && c <= 'z'`, while `isupper()` and `islower()` are more portable. |
-| Reading a line | A line containing spaces is read with `gets_s` or `fgets`; `gets_s` discards the newline, and `fgets` stores it with the text. |
-| Removing the newline | The newline stored by `fgets` is removed with `str[strcspn(str, "\n")] = '\0';` or with a loop that finds the newline and replaces it with the null character. |
-| In-place reversal | Exchanging two pointers at both ends while `start < end` and moving them inward reverses a string of length $n$ with $\lfloor n/2 \rfloor$ swaps. |
-| Handling an empty string | Checking for an empty string before stepping a pointer back to the last character avoids forming a pointer before the array. |
-| `isspace()` | It treats space, `\t`, `\n`, `\v`, `\f`, and `\r` as whitespace, and its argument is converted to `unsigned char` before being passed. |
-| Cost of the loop condition | `i < strlen(str)` recomputes the length on every iteration, so the length is computed once or the null character is used as the condition. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Indices of the median:** When an array of 7 elements and an array of 8 elements are sorted, the values at which indices does `getMedian()` of Section 1 use to find each median?
-
-   <details>
-   <summary>Answer</summary>
-
-   7 is odd, so the median is the 4th value, that is, the value at index `7 / 2` = 3. 8 is even, so the median is the sum of the 4th and 5th values, that is, the values at indices `8 / 2 - 1` = 3 and `8 / 2` = 4, divided by `2.0`.
-
-   </details>
-
-2. **Counting letters:** If `Hello World 2024` is entered into the program of Section 2, how many uppercase and lowercase letters are there?
-
-   <details>
-   <summary>Answer</summary>
-
-   There are 2 uppercase letters, `H` and `W`, and 8 lowercase letters, `e`, `l`, `l`, `o`, `o`, `r`, `l`, and `d`. Spaces and digits are not counted.
-
-   </details>
-
-3. **Swaps in reversal:** How many swaps occur when `revStr()` reverses `"abcd"` and `"abcde"`, and what are the results?
-
-   <details>
-   <summary>Answer</summary>
-
-   `"abcd"` becomes `"dcba"` after 2 swaps, (a, d) and (b, c). `"abcde"` becomes `"edcba"` after 2 swaps, (a, e) and (b, d), after which the two pointers meet at the middle `c` and the loop ends. For length $n$, there are $\lfloor n/2 \rfloor$ swaps.
-
-   </details>
-
-4. **Without removing the newline:** If the loop that removes the newline is taken out of `main()` in Section 3 and `abc` is entered, what is printed?
-
-   <details>
-   <summary>Answer</summary>
-
-   `str` holds `"abc\n"`, so reversing it gives `"\ncba"`. Therefore the line breaks right after `Reversed str: `, `cba` is printed on the next line, and the `\n` of `printf` breaks the line again.
-
-   </details>
-
-5. **Consecutive spaces:** If `a  b` (two spaces) is entered into the program of Section 4, how many lines are printed after the `Input str:` line?
-
-   <details>
-   <summary>Answer</summary>
-
-   Three lines are printed. The first space breaks the line after `a`, the second space produces an empty line, then `b` is printed and the final `putchar('\n')` ends the line. That is, the order is `a`, an empty line, and `b`.
-
-   </details>
