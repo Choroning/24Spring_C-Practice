@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 문제풀이 중심의 C언어 연습, 김용일과 강문설, Ch 5
 
@@ -40,8 +40,6 @@
   - [6.1 Problem](#61-problem)
   - [6.2 Solution](#62-solution)
   - [6.3 Output and Edge Cases](#63-output-and-edge-cases)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -575,68 +573,3 @@ int main()
 ```
 
 > **Caution:** If the `break` at the end of a group is omitted, the statements of the next group also execute. For example, without the `break` after `Python`, entering `p` prints both `-> Python` and `-> JAVA`.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:--------|:------------|
-| Comparing character ranges | Characters are integer codes, so relational operators such as `ch >= 'a' && ch <= 'z'` test whether a character is lowercase. |
-| Case conversion | In ASCII, lowercase and uppercase letters differ by 32, so `ch - 32` or `ch - 'a' + 'A'` converts them. |
-| Odd or even | A number is odd if `num % 2` is non-zero, and because the remainder of a negative odd number is -1, the test must be `!= 0`, not `== 1`. |
-| Ranges in a `switch` | The quotient of the score by 10 serves as the case, and out-of-range values become -1 through the conditional operator and go to `default`. |
-| Converting `switch` to `if` | Consecutive cases become equality comparisons joined by `\|\|`, and `default` becomes the final `else`. |
-| Intentional fall-through | Lowercase and uppercase cases placed one after another share the same statements, and the `break` at the end of each group separates it from the next. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Case conversion:** Given `char ch = 'g';`, write the integer value of `ch - 32` and the character it represents.
-
-   <details>
-   <summary>Answer</summary>
-
-   The ASCII code of `'g'` is 103, so `ch - 32` is 71, which is `'G'`.
-
-   </details>
-
-2. **Odd or even for negatives:** What is the value of `num % 2` when `num` is -7? What goes wrong if the odd test is written as `num % 2 == 1`?
-
-   <details>
-   <summary>Answer</summary>
-
-   Since C99, the sign of the remainder follows the dividend, so -7 % 2 is -1. `num % 2 == 1` is false, so -7 is misclassified as even. The test must be written as `num % 2 != 0` or `if (num % 2)` to classify negative odd numbers correctly.
-
-   </details>
-
-3. **Out-of-range scores:** In the code of Problem 3, if the expression of the `switch` were just `score / 10` without the range check, what results would 105 and -5 produce?
-
-   <details>
-   <summary>Answer</summary>
-
-   105 / 10 is 10, so `105 is a/an A!` is printed, and -5 / 10 truncates toward zero to 0, so `-5 is a/an F!` is printed. Both values should produce `Input error!`, so the conditional operator that turns out-of-range values into -1 is needed.
-
-   </details>
-
-4. **From `switch` to `if`:** Rewrite the following `switch` statement as an `if-else` statement with the same behavior.
-
-   ```c
-   switch (n) {
-   case 1: case 3: printf("odd"); break;
-   case 2: case 4: printf("even"); break;
-   default: printf("other");
-   }
-   ```
-
-   <details>
-   <summary>Answer</summary>
-
-   `if (n == 1 || n == 3) printf("odd"); else if (n == 2 || n == 4) printf("even"); else printf("other");`. Consecutive cases become equality comparisons joined by `||`, and `default` becomes the final `else`.
-
-   </details>

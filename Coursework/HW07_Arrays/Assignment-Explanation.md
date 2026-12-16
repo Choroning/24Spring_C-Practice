@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Store input real numbers in an array and compute their average and standard deviation
@@ -38,8 +38,6 @@
   - [5.2 Solution Approach](#52-solution-approach)
   - [5.3 Code and Output](#53-code-and-output)
   - [5.4 Edge Cases](#54-edge-cases)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -467,79 +465,3 @@ int main()
 - **First and last elements:** Entering 9 prints `-> 인덱스: 2 9` and `-> 개수: 2`, which shows that the comparison reaches the last index 9 without skipping any element. Entering 7 prints only index 0 of the first element.
 - **Number of comparisons:** All occurrences must be found, so the program always makes `SIZE`, that is, 10 comparisons whether or not the value is present. If only the first position is needed, ending the loop with `break` at the moment of a match makes it 1 comparison when the value is in the first element and 10 when it is absent.
 - **Non-integer input:** If a non-integer such as `abc` is entered, `scanf` cannot read a value, and the uninitialized `key` is used in the comparisons. Checking that the return value of `scanf` is 1 filters out such input.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Average and standard deviation | The first loop computes the sum for the average, and the second loop computes the sum of squared deviations, divides it by $N$, and applies `sqrt()`. |
-| Population and sample standard deviation | The formula in the assignment is the population standard deviation, which divides by $N$, while the sample standard deviation divides by $N - 1$. |
-| Maximum and minimum | `max` and `min` are initialized with the first element and updated by comparing with the remaining elements using the conditional operator. |
-| Reverse copy | In an array of size $n$, `arrRev[i] = arr[n - 1 - i]` builds a reversed array while preserving the original. |
-| In-place reversal | Swapping the elements at both ends `n / 2` times reverses the original array without an additional array. |
-| Sequential search | Compare the elements of the array with the value to find from start to end; counting the matches lets the program decide after the loop whether the value is present by checking whether the count is 0. |
-| Output format | The solutions print the same values as the sample runs, but some blank lines and spaces differ. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Computing the standard deviation:** For the values 2, 4, 4, 4, 5, 5, 7, 9, compute the average and standard deviation in the same way as the program of Problem 1.
-
-   <details>
-   <summary>Answer</summary>
-
-   The sum is 40, so the average is 5. The deviations are -3, -1, -1, -1, 0, 0, 2, 4, and the sum of their squares is 9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32. The variance is 32 / 8 = 4, so the standard deviation is 2.
-
-   </details>
-
-2. **Initializing the maximum:** If Problem 2 is changed to initialize `max` with 0 and compare from index 0, what is printed for the inputs -5, -3, -8, -1, -9, -2, -7?
-
-   <details>
-   <summary>Answer</summary>
-
-   All inputs are less than 0, so `max` is never updated and 0 is printed as the largest value. The actual maximum is -1. Initializing with the first element avoids this error.
-
-   </details>
-
-3. **Reverse index:** In an array of size 10, which index of the original goes into `arrRev[3]`? What is the value with the data of Problem 3?
-
-   <details>
-   <summary>Answer</summary>
-
-   `arrRev[3] = arr[9 - 3] = arr[6]`, so the value at index 6 of the original goes there. The original `arr[6]` is 8.7, so `arrRev[3]` is 8.7, which matches the fourth value of the reversed array in the output.
-
-   </details>
-
-4. **In-place reversal:** If Problem 3 is changed to swap `arr[i]` and `arr[9 - i]` inside `for (int i = 0; i < 10; i++)` without an additional array, what is the result?
-
-   <details>
-   <summary>Answer</summary>
-
-   For `i` from 0 to 4, five pairs are swapped and the array is reversed, but for `i` from 5 to 9 the same five pairs are swapped again and the original order is restored. Therefore the array does not change. The loop condition must be `i < 10 / 2`.
-
-   </details>
-
-5. **Sample standard deviation:** What is the sample standard deviation, dividing by $N - 1$, for the values of the sample run of Problem 1?
-
-   <details>
-   <summary>Answer</summary>
-
-   The sum of squared deviations is 2569.584, so it is $\sqrt{2569.584 / 9} = \sqrt{285.509\ldots} \approx 16.90$. This is larger than the population standard deviation 16.03, which divides by $N$.
-
-   </details>
-
-6. **Finding only the first position:** How should the second loop of Problem 4 be changed so that it prints only the index where the value first appears? If the value to find is 3, after how many comparisons does the loop end?
-
-   <details>
-   <summary>Answer</summary>
-
-   Right after printing the index of a matching element and increasing `count`, end the loop with `break;`. 3 first appears at index 1, so the loop ends after 2 comparisons, `arr[0]` and `arr[1]`, and `-> 인덱스: 1` is printed.
-
-   </details>

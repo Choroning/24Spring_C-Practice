@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 문제풀이 중심의 C언어 연습, 김용일과 강문설, Ch 4, 5
 
@@ -36,8 +36,6 @@
   - [5.1 Problem](#51-problem)
   - [5.2 Solution](#52-solution)
   - [5.3 Output and Edge Cases](#53-output-and-edge-cases)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -346,90 +344,3 @@ Max: -3
 Input 3 values: 5 5 5
 Max: 5
 ```
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:--------|:------------|
-| Values of relational and logical operations | The relational and logical operators yield 1 for true and 0 for false as a value of type `int`. |
-| Characters and `sizeof` | Printing a character with `%d` gives its character code, and a floating-point constant without a suffix has the size of `double`, while one with `f` has the size of `float`. |
-| Range conditions | The mathematical 1 < x < 10 is written as `x > 1 && x < 10`, and the negation of a condition swaps `&&` and `\|\|` and reverses each comparison by De Morgan's laws. |
-| Increment and decrement operators | Prefix changes the value and then uses it, postfix uses it and then changes it, and modifying the same variable twice in one expression, as in `a = a++ % 4`, is undefined behavior. |
-| Conditional operator | `condition ? value1 : value2` is the only ternary operator in C, yielding value1 if the condition is true and value2 otherwise. |
-| Maximum of two values | `a > b ? a : b` finds the larger of two values without an `if` statement. |
-| Maximum of three values | It is found in two steps: first the maximum of two values, which is then compared with the third value. |
-| Precedence | Relational, conditional, and assignment operators bind in that order, so this expression needs no parentheses. |
-| Boundary conditions | The result is correct even with equal or all-negative values because the program only compares them. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Values of relational and logical operations:** For `int x = 7;`, write the output of `printf("%d %d", x > 5 && x < 7, !(x % 2));`.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is `0 0`. `x > 5` is true but `x < 7` is false, so the result of `&&` is 0. `x % 2` is 1, so `!1` is 0.
-
-   </details>
-
-2. **Negating a range condition:** Write the condition that the integer `score` is not between 0 and 100 inclusive as an expression without `!`.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is `score < 0 || score > 100`. Applying De Morgan's laws to the negation of `score >= 0 && score <= 100` turns `&&` into `||` and reverses each comparison.
-
-   </details>
-
-3. **Postfix increment and assignment:** Write the values of `a` and `b` after executing `int a = 5, b; b = a++ + 2;`, and explain why, unlike `a = a++ % 4;`, the result of this statement is determined.
-
-   <details>
-   <summary>Answer</summary>
-
-   `a` is 6 and `b` is 7. `a++` uses the current value 5 in the expression and increases `a` to 6, and 5 + 2 = 7 is assigned to `b`. This statement modifies `a` only once through `a++` and `b` only once through the assignment, so the result does not depend on the order in which they are applied.
-
-   </details>
-
-4. **Evaluating the conditional operator:** Write the values of `r` and `y` after executing `int x = 1, y = 0; int r = x ? 10 : y++;`.
-
-   <details>
-   <summary>Answer</summary>
-
-   `r` is 10 and `y` is 0. The condition `x` is true (non-zero), so the second operand 10 becomes the value of the expression, and the third operand `y++` is not evaluated. The conditional operator evaluates only the chosen one of the two values.
-
-   </details>
-
-5. **Tracing the intermediate steps:** For the input `23 4 -5`, write the values of `max1` and `max2` in order.
-
-   <details>
-   <summary>Answer</summary>
-
-   23 > 4 is true, so `max1` is 23, and 23 > -5 is true, so `max2` is 23.
-
-   </details>
-
-6. **Minimum:** Which part of the code must change to find the smallest of the three values in the same way?
-
-   <details>
-   <summary>Answer</summary>
-
-   Change the comparison in both conditional operators from `>` to `<`. `min1 = num1 < num2 ? num1 : num2;` followed by `min2 = min1 < num3 ? min1 : num3;` gives the minimum of the three values.
-
-   </details>
-
-7. **A single expression:** Write an expression that finds the maximum of `a`, `b`, and `c` with only conditional operators and no intermediate variables, and find its value for `a = 5, b = 9, c = 7`.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is `a > b ? (a > c ? a : c) : (b > c ? b : c)`. 5 > 9 is false, so `(b > c ? b : c)` is evaluated, and 9 > 7 is true, so the value is 9.
-
-   </details>

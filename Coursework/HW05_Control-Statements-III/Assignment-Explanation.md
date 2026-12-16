@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Update the maximum and minimum in a `while` loop that ends at the sentinel 0 while filtering out-of-range inputs
@@ -33,8 +33,6 @@
   - [5.1 Problem](#51-problem)
   - [5.2 Solution](#52-solution)
   - [5.3 Output](#53-output)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -414,60 +412,3 @@ A trailing space remains after the last number of each line.
 0 1 
 0 
 ```
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:--------|:------------|
-| Sentinel loop | Inside `while (1)`, the sentinel 0 ends the loop with `break`, and an out-of-range value is skipped after an error message. |
-| Initial max and min | When the input range is fixed at 1-100, `max` can start at 0 and `min` at 100 so that the first valid value updates them. |
-| Input with `do-while` | When a value must be read before knowing whether to stop, `do-while`, which runs the body at least once, is the right choice. |
-| Correcting the count for the sentinel | A counter that also counted the sentinel must be reduced by 1 to give the actual number of inputs, and that value is checked for 0 first to avoid dividing by zero. |
-| Alternating-sign sum | Testing odd or even with `count % 2`, adding odd numbers and subtracting even numbers gives 1-2+3-...+9-10 = -5. |
-| Number triangle | The growing and shrinking parts are split into two nested `for` loops, with starting values chosen so that the middle line is not repeated. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Conditions for the initial values:** Why can `max` start at 0 and `min` at 100 in Problem 1? What goes wrong with this approach if the inputs are integers from -100 to 100?
-
-   <details>
-   <summary>Answer</summary>
-
-   Valid values are 1-100, so every valid value is greater than 0 and not greater than 100; the first valid value always updates `max`, and `min` also ends up correct. If negative inputs are allowed and every value is negative, `max` is never updated from 0, so 0, which was never entered, is printed as the maximum. In that case, `max` and `min` must be initialized with the first valid value, as in Chapter 5, Section 5.2.
-
-   </details>
-
-2. **Sum and average:** If 4 and then 0 are entered into the program of Problem 2, what are `sum`, `i`, and the output?
-
-   <details>
-   <summary>Answer</summary>
-
-   After 4 is read, `sum` is 4 and `i` is 1, and after 0 is read, `sum` is 4 and `i` is 2, and the loop ends. `i` is not 1, so the average is 4 / (2 - 1) = 4.0, and `-> SUM: 4, AVE: 4.0` is printed.
-
-   </details>
-
-3. **Extending the alternating-sign sum:** If the loop of Problem 3 is extended to 100 to compute `1-2+3-...+99-100`, what is the result?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is -50, because the 50 pairs (1-2), (3-4), ..., (99-100) are each -1.
-
-   </details>
-
-4. **Output count:** How many lines does the program of Problem 4 print, and how many numbers are printed in total?
-
-   <details>
-   <summary>Answer</summary>
-
-   It prints 9 lines, 5 in the upper part and 4 in the lower part. The numbers total 1 + 2 + 3 + 4 + 5 = 15 in the upper part and 4 + 3 + 2 + 1 = 10 in the lower part, 25 in all.
-
-   </details>
