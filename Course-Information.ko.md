@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-16
+> **최종 수정일:** 2026-12-20
 
 ## 목차
 
@@ -163,7 +163,7 @@
 | 15주차 | 6/10 | 10장 구조체 2 | 015_컴실습 15주차_2024<br>강의 종강 |
 | 16주차 | 6/17 | 기말고사 | 기말고사 |
 
-`Ch11`\~`Ch13`은 두 과목의 수업에서 다루지 않은 C 언어의 주요 주제를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
+`Ch11`\~`Ch14`는 두 과목의 수업에서 다루지 않은 C 언어의 주요 주제와 디버거 사용법을 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
 
 ---
 
@@ -177,3 +177,4 @@
 | 교재 (컴퓨터언어실습Ⅰ) | 김용일, 강문설, *문제풀이 중심의 C언어 연습*, 2판. 교우사, 1999. |
 | 강의자료 (컴퓨터언어Ⅰ) | 교수자가 제공한 교재의 장별 슬라이드(1\~10장)와 장별 실습 문제(4\~10장), 일부 주차의 녹화 강의 |
 | 강의자료 (컴퓨터언어실습Ⅰ) | 교수자가 제공한 주차별 강의 슬라이드와 추가 강의자료, Visual Studio Community 2022 설치와 사용 안내 자료, 일부 주차의 녹화 강의 |
+| 보충 단원 참고 자료 | 14장의 주제 구성은 Stanford University의 CS107(<https://web.stanford.edu/class/archive/cs/cs107/cs107.1266/resources/gdb>), University of California, Berkeley의 CS 61C(<https://cs61c.org/fa26/labs/lab02/>), Harvard University의 CS50x(<https://cs50.harvard.edu/x/weeks/2/>)를 참고했습니다. 명령과 동작은 LLDB 문서(<https://lldb.llvm.org/>), Debugging with GDB(<https://sourceware.org/gdb/current/onlinedocs/gdb.html/>)와 14장의 참고 문헌에 적은 공식 문서로 확인했습니다. |

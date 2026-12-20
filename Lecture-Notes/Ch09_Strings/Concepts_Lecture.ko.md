@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 9
 
@@ -56,6 +56,7 @@
 - [개념 적용](#개념-적용)
 - [요약](#요약)
 - [점검 문제](#점검-문제)
+- [참고 문헌](#참고-문헌)
 
 ---
 
@@ -251,7 +252,7 @@ dest[9] = '\0';   // always manually null-terminate after strncpy!
 
 > **주의:** `strcpy`는 **경계 검사를 하지 않는다**. `dest`가 너무 작으면 할당받은 메모리 범위를 넘어서 값을 저장하여 메모리를 변조하는 **버퍼 오버플로**(버퍼 오버런)가 발생하며, 이는 C에서 가장 위험한 버그 중 하나이다. 항상 `dest`의 크기가 충분한지 확인한다.
 
-> **참고:** **Visual Studio의 안전 문자열 함수.** Visual Studio 2019 이후의 기본 프로젝트 설정에서는 `strcpy`처럼 버퍼 오버런 위험이 있는 함수를 쓰면 보안 경고(C4996)가 오류로 처리되어 컴파일되지 않는다. 대신 목적지 배열의 크기를 함께 받는 `errno_t strcpy_s(char *dest, rsize_t destsz, const char *src);`를 쓰거나, 라이브러리 헤더를 포함하는 문장보다 **앞에** `#define _CRT_SECURE_NO_WARNINGS`를 정의하여 경고를 끈다. `strcat`에도 같은 형태의 `strcat_s(dest, destsz, src)`가 있다. 이 함수들은 C11 표준의 선택 사항인 부록 K(Annex K)에 속하므로, gcc와 clang의 표준 라이브러리는 제공하지 않는다.
+**Visual Studio의 `strcpy_s`.** Visual Studio의 새 프로젝트는 `strcpy`, `strcat`처럼 버퍼 오버런 위험이 있는 함수에 내는 보안 경고 C4996을 오류로 처리하므로, 라이브러리 헤더를 포함하는 문장보다 **앞에** `#define _CRT_SECURE_NO_WARNINGS`를 정의하여 경고를 끈다([3장 실습 5.1절](../Ch03_Data-Types-and-Variables/Concepts_Lab.ko.md#51-c4996-경고)). 경고가 권하는 `errno_t strcpy_s(char *dest, rsize_t destsz, const char *src);`와 `strcat_s(dest, destsz, src)`는 목적지 배열의 크기를 함께 받지만, C11 표준의 선택 사항인 부록 K(Annex K)에 속하여 gcc와 clang의 표준 라이브러리는 제공하지 않으며, WG14 문서 N1967은 부록 K를 표준에서 제거하자고 권고했다[1]. 이식성이 필요한 코드는 복사하기 전에 길이를 검사하거나 `snprintf`를 쓴다([13장 3.3절](../Ch13_Standard-Library-and-Modern-C/Concepts_Lecture.ko.md#33-제거되었거나-피해야-할-함수)).
 
 ### 2.3 `strcmp` / `strncmp`
 
@@ -546,7 +547,7 @@ printf("안녕하세요, %s!\n", name);
 
 ### 4.2 `fgets` / `gets_s`
 
-빈칸을 포함한 문자열을 한 줄 입력받으려면 `fgets`나 `gets_s`를 이용한다. **`fgets(str, count, stdin)`** 는 최대 `count - 1`개의 문자 또는 개행 문자까지(둘 중 먼저 오는 것까지) 읽는다. 저장된 문자열에 개행 문자 `'\n'`이 **포함**된다.
+빈칸을 포함한 문자열을 한 줄 입력받으려면 `fgets`를 이용한다. **`fgets(str, count, stdin)`** 는 최대 `count - 1`개의 문자 또는 개행 문자까지(둘 중 먼저 오는 것까지) 읽는다. 저장된 문자열에 개행 문자 `'\n'`이 **포함**된다.
 
 ```c wide-ok
 char line[100];
@@ -566,18 +567,13 @@ if (len > 0 && line[len - 1] == '\n') {
 }
 ```
 
-**`gets_s(str, count)`** (C11)는 개행 문자까지 읽되, 저장된 문자열에서 `'\n'`을 **제외**한다. `gets_s`는 C11의 선택 사항인 부록 K에 속하여 Visual Studio는 제공하지만 gcc와 clang의 표준 라이브러리는 제공하지 않는다.
-
-```c
-char line[100];
-gets_s(line, 100);   // reads line without '\n'
-```
+Visual Studio는 개행 문자를 빼고 저장하는 **`gets_s(str, count)`** 도 제공한다. 이 함수는 `strcpy_s`와 같이 C11의 선택 사항인 부록 K에 속하므로 gcc와 clang의 표준 라이브러리에는 없다(2.2절).
 
 | 함수 | 읽는 범위 | `'\n'` 포함 여부 | 버퍼 오버플로 방지 |
 |:----|:---------|:----------------|:-----------------|
 | `scanf("%s", ...)` | 공백 문자까지 | 아니오 | 없음 (너비 지정자 사용) |
 | `fgets(str, n, stdin)` | 개행 또는 `n-1`자까지 | 예 | 예 |
-| `gets_s(str, n)` | 개행까지 | 아니오 | 예 |
+| `gets_s(str, n)` (Visual Studio) | 개행까지 | 아니오 | 예 |
 
 *표 8. 문자열 입력 함수의 비교*
 
@@ -680,6 +676,8 @@ int z = atoi("abc");    // 0  (no valid number found)
 
 > **핵심:** `atoi`, `atof`, `atol`은 앞의 공백을 건너뛰고, 가능한 한 많은 유효 문자를 읽은 후, 유효하지 않은 첫 문자에서 멈춘다. 유효한 변환이 불가능하면 `0`을 반환한다.
 
+이 때문에 `atoi("0")`과 `atoi("abc")`는 모두 `0`을 돌려주어 변환 실패를 구별할 수 없고, 결과가 `int`로 표현되지 않을 만큼 큰 수이면 동작이 정의되지 않는다[2]. 사용자 입력이나 파일처럼 값이 범위 안에 있다고 보장할 수 없는 문자열은 실패를 검사할 수 있는 `strtol`로 변환한다([12장 1.4절](../Ch12_File-IO-and-Program-Structure/Concepts_Lecture.ko.md#14-문자열-인수를-숫자로-변환)).
+
 ### 5.2 `sscanf` / `sprintf`
 
 **`sscanf(str, format, ...)`** 는 (표준 입력 대신) **문자열로부터** 서식에 맞는 데이터를 읽는다.
@@ -706,7 +704,7 @@ sprintf(result, "x = %d, pi = %.2f", x, pi);
 printf("%s\n", result);   // x = 42, pi = 3.14
 ```
 
-`sscanf`와 `sprintf`는 `scanf`와 `printf`의 문자열 버전으로, 문자열 안의 데이터를 파싱하거나 포맷팅할 때 유용하다. 한 줄을 `gets_s`나 `fgets`로 읽은 뒤 `sscanf`로 값을 꺼내거나, `sprintf`로 출력할 문자열을 만든 뒤 `puts`로 출력하는 식으로 함께 쓰는 경우가 많다. `sprintf`도 대상 배열의 크기를 검사하지 않으므로, 크기를 받는 `snprintf`(C99)가 더 안전하다.
+`sscanf`와 `sprintf`는 `scanf`와 `printf`의 문자열 버전으로, 문자열 안의 데이터를 파싱하거나 포맷팅할 때 유용하다. 한 줄을 `fgets`로 읽은 뒤 `sscanf`로 값을 꺼내거나, `sprintf`로 출력할 문자열을 만든 뒤 `puts`로 출력하는 식으로 함께 쓰는 경우가 많다. `sprintf`도 대상 배열의 크기를 검사하지 않으므로, 크기를 받는 `snprintf`(C99)가 더 안전하다.
 
 ---
 
@@ -1158,3 +1156,12 @@ a[3] captain america\0... (20)       p[3] ──► "captain america\0"  (16)
    `name`은 문자 배열이므로 함수가 원소를 바꿀 수 있고, 호출 뒤 `name`은 `"KIM"`이 된다. `"kim"`은 문자열 리터럴이므로 C에서는 경고 없이 컴파일되지만, 함수가 그 내용을 바꾸려 하면 정의되지 않은 동작이며 일반적으로 프로그램이 비정상 종료된다.
 
    </details>
+
+---
+
+<br>
+
+## 참고 문헌
+
+1. C. O'Donell and M. Sebor, "Field Experience With Annex K: Bounds Checking Interfaces," WG14 N1967, Sep. 2015. https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1967.htm
+2. IEEE and The Open Group, "atoi," in *The Open Group Base Specifications Issue 8*, IEEE Std 1003.1-2024. https://pubs.opengroup.org/onlinepubs/9799919799/functions/atoi.html

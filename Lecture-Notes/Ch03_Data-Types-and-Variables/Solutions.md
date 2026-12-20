@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 3
 
@@ -239,45 +239,7 @@
 
 ### Solution
 
-**Approach:** If the length of one side is a, the area of the square is a × a and the perimeter is 4 × a. The input and output in the sample run are all integers, so the three variables are declared as `int` ([Chapter 3, Section 1.1](Concepts_Lecture.md#11-integer-types)).
-
-- **Input:** `scanf("%d", &side);` reads one integer. `scanf` must receive the address of the variable, so `&` is placed before the variable name ([Chapter 3, Section 5.3](Concepts_Lecture.md#53-scanf)).
-- **Computation:** `side * side` and `4 * side` are multiplications of `int` values, so the results are also `int`.
-- **Output:** `%d` prints the two values as decimal integers. The prompt `"한 변의 길이 ? "` has a space before the question mark, as in the sample run.
-- **`_CRT_SECURE_NO_WARNINGS`:** Visual Studio issues the security warning C4996 for `scanf` and treats it as an error in the default settings of a new project, so this macro is defined on the first line to allow `scanf`. It has no effect on other compilers. The other programs in this chapter start with the same line.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int side;          // length of one side
-    int area;          // area of the square
-    int perimeter;     // perimeter of the square
-
-    printf("한 변의 길이 ? ");
-    scanf("%d", &side);
-
-    area = side * side;
-    perimeter = 4 * side;
-
-    printf("정사각형의 넓이: %d\n", area);
-    printf("정사각형의 둘레: %d\n", perimeter);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-한 변의 길이 ? 5
-정사각형의 넓이: 25
-정사각형의 둘레: 20
-```
+**Approach:** If the length of one side is a, the area of the square is a × a and the perimeter is 4 × a. The input and output in the sample run are all integers, so the three variables are declared as `int` ([Chapter 3, Section 1.1](Concepts_Lecture.md#11-integer-types)), and `side * side` and `4 * side` are computed from the length read with `scanf("%d", &side);` and printed with `%d`. The structure of the program, which prints a prompt, reads the input, computes, and prints the results, and the `_CRT_SECURE_NO_WARNINGS` on the first line are the same as in the code of [Exercise 12](#exercise-12-area-of-a-right-triangle).
 
 > **Caution:** `side * side` is computed as an `int`, so if the length of a side is 46341 or more, the area exceeds 2,147,483,647, the maximum of `int` ($46341^2 = 2{,}147{,}488{,}281$). This is signed integer arithmetic overflow and therefore undefined behavior. To handle larger values, compute in `long long`, as in `long long area = (long long)side * side;`, and print with `%lld`. Also, the program does not check its input, so entering a negative number prints a positive area and a negative perimeter.
 
@@ -293,46 +255,7 @@ int main(void)
 
 ### Solution
 
-**Approach:** If the width is w and the height is h, the area of the rectangle is w × h and the perimeter is 2 × (w + h). As in Exercise 9, integer variables are used, and printing a prompt and reading with `scanf` is done once for the width and once for the height.
-
-- **Declaration:** Variables of the same type can be declared at once by listing them with commas, as in `int width, height;` ([Chapter 3, Section 3.1](Concepts_Lecture.md#31-declaration-and-initialization)).
-- **Area:** `width * height` is 10 × 20 = 200.
-- **Perimeter:** `2 * (width + height)` computes the addition in the parentheses first and gives 2 × 30 = 60. Written without parentheses as `2 * width + height`, the multiplication is computed first and gives 2 × 10 + 20 = 40.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int width, height;     // lengths of the two sides
-    int area, perimeter;
-
-    printf("가로의 길이? ");
-    scanf("%d", &width);
-    printf("세로의 길이? ");
-    scanf("%d", &height);
-
-    area = width * height;
-    perimeter = 2 * (width + height);
-
-    printf("직사각형의 넓이: %d\n", area);
-    printf("직사각형의 둘레: %d\n", perimeter);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-가로의 길이? 10
-세로의 길이? 20
-직사각형의 넓이: 200
-직사각형의 둘레: 60
-```
+**Approach:** If the width is w and the height is h, the area of the rectangle is w × h and the perimeter is 2 × (w + h). As in Exercise 9, integer variables are used, and variables of the same type can be declared at once by listing them with commas, as in `int width, height;` ([Chapter 3, Section 3.1](Concepts_Lecture.md#31-declaration-and-initialization)). The perimeter `2 * (width + height)` computes the addition in the parentheses first and gives 2 × 30 = 60, whereas written without parentheses as `2 * width + height`, the multiplication is computed first and gives 2 × 10 + 20 = 40.
 
 > **Caution:** As in Exercise 9, if `width * height` exceeds the maximum of `int` (for example, 50000 × 50000), the behavior is undefined, so compute in `long long` to handle large values.
 
@@ -348,50 +271,7 @@ int main(void)
 
 ### Solution
 
-**Approach:** The mass and the height may be real numbers, and the potential energy is a real number multiplied by 9.8, so all three variables are declared as `double` ([Chapter 3, Section 1.2](Concepts_Lecture.md#12-floating-point-types)).
-
-- **Input:** To read a `double` variable with `scanf`, use `%lf`. An input without a decimal point, such as `10`, is read as 10.0.
-- **Computation:** In `9.8 * mass * height`, `9.8` is a `double` literal. 9.8 × 10 × 5 = 490.
-- **Output:** `printf` prints a `double` value with `%f`, and `%.2f` prints it to 2 decimal places, giving `490.00`.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    double mass;       // mass in kg
-    double height;     // height in m
-    double energy;     // potential energy in J
-
-    printf("질량(kg)? ");
-    scanf("%lf", &mass);
-    printf("높이(m)? ");
-    scanf("%lf", &height);
-
-    energy = 9.8 * mass * height;
-
-    printf("위치에너지: %.2f J\n", energy);
-
-    return 0;
-}
-```
-
-**Output:** The first run uses the input of the sample run. The second run enters the mass and the height as real numbers, and 9.8 × 2.5 × 1.2 = 29.4.
-
-```text wide-ok
-질량(kg)? 10
-높이(m)? 5
-위치에너지: 490.00 J
-```
-
-```text wide-ok
-질량(kg)? 2.5
-높이(m)? 1.2
-위치에너지: 29.40 J
-```
+**Approach:** The mass and the height may be real numbers, and the potential energy is a real number multiplied by 9.8, so all three variables are declared as `double` ([Chapter 3, Section 1.2](Concepts_Lecture.md#12-floating-point-types)). A `double` variable is read with `%lf` in `scanf`, and an input without a decimal point, such as `10`, is read as 10.0. In `9.8 * mass * height`, `9.8` is a `double` literal, and 9.8 × 10 × 5 = 490 printed with `%.2f` gives `490.00`.
 
 > **Caution:** Unlike `printf`, `scanf` requires `%f` and `%lf` to be distinguished. Reading a `double` variable with `%f` writes the bit pattern of a 4-byte `float` into part of the 8-byte variable, so the value is stored incorrectly, and this is undefined behavior. gcc and clang warn about such format mismatches with `-Wall`.
 
@@ -409,9 +289,10 @@ int main(void)
 
 **Approach:** The area of a right triangle is base × height ÷ 2. Even when the base and the height are integers, the area can be a fraction, as in 3 × 7 ÷ 2 = 10.5, so the key to this problem is to store the area in a floating-point type and make the division a floating-point division ([Chapter 3, Section 6](Concepts_Lecture.md#6-type-conversion)).
 
-- **Data types:** The base and the height are declared as `double` so that they can also be entered as real numbers, and they are read with `%lf`. Writing `%lf %lf` in one `scanf` reads two values separated by a space from one line.
+- **Data types:** The base and the height are declared as `double` so that they can also be entered as real numbers, and they are read with `%lf`. Writing `%lf %lf` in one `scanf` reads two values separated by a space from one line. `scanf` must receive the address of the variable, so `&` is placed before the variable name ([Chapter 3, Section 5.3](Concepts_Lecture.md#53-scanf)).
 - **Computation:** `base * height` is a `double`, so the integer `2` in `/ 2` is converted to `double`, and the division is a floating-point division. 21.0 ÷ 2 = 10.5.
 - **Output:** `%.2f` prints `10.50`.
+- **`_CRT_SECURE_NO_WARNINGS`:** Visual Studio issues the security warning C4996 for `scanf` and treats it as an error in the default settings of a new project, so this macro is defined on the first line to allow `scanf` ([Chapter 3 Lab, Section 5.1](Concepts_Lab.md#51-warning-c4996)). It has no effect on other compilers. Every program in this chapter that uses `scanf` starts with the same line.
 
 **Code:**
 
@@ -519,43 +400,7 @@ USD? 150.5
 
 ### Solution
 
-**Approach:** The amount in dollars is won ÷ exchange rate. As in Exercise 13, the won is declared as `int` and the exchange rate and the dollars as `double`. Because this problem involves division, it is important that the division is not an integer division.
-
-- **Computation:** In `krw / rate`, `rate` is a `double`, so `krw` is converted to `double` and the division is a floating-point division. 500000 ÷ 1210 is approximately 413.2231. If the exchange rate were also declared as `int`, the integer division would give 413, and `413.00` would be printed.
-- **Output:** `%.2f` rounds at the third decimal place, so it prints `413.22`.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int krw;           // amount in won
-    double rate;       // won per dollar
-    double usd;        // amount in US dollars
-
-    printf("KRW? ");
-    scanf("%d", &krw);
-    printf("원/달러 환율? ");
-    scanf("%lf", &rate);
-
-    usd = krw / rate;
-
-    printf("KRW %d = USD %.2f\n", krw, usd);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-KRW? 500000
-원/달러 환율? 1210
-KRW 500000 = USD 413.22
-```
+**Approach:** The amount in dollars is won ÷ exchange rate. As in Exercise 13, the input amount (won) is declared as `int` and the exchange rate and the resulting amount (dollars) as `double`, and the program is the same as that of Exercise 13 with the currencies of the input and the result swapped and the multiplication `usd * rate` replaced by the division `krw / rate`. Because this problem involves division, it is important that the division is not an integer division. Since `rate` is a `double`, `krw` is converted to `double` and the division is a floating-point division, and `%.2f` rounds 500000 ÷ 1210 ≈ 413.2231 at the third decimal place and prints `413.22`. If the exchange rate were also declared as `int`, the integer division would give 413, and `413.00` would be printed.
 
 > **Caution:** Entering 0 for the exchange rate divides by zero. Since `rate` is a `double`, this expression is a floating-point division, and in gcc and clang environments that follow IEEE 754 the result is infinity, so `inf` is printed, as shown below. Dividing an integer by zero is undefined behavior, and invalid input such as 0 can be checked with the `if` statement of [Chapter 5, Section 2.1](../Ch05_Control-Statements/Concepts_Lecture.md#21-if).
 
@@ -577,40 +422,7 @@ KRW 500000 = USD inf
 
 ### Solution
 
-**Approach:** The length in meters is yards × 0.9144. In keeping with the topic of this problem, the conversion factor 0.9144 is written directly in the expression as a literal constant ([Chapter 3, Section 4.1](Concepts_Lecture.md#41-literal-constants)).
-
-- **Data types:** In the sample run, the yards are printed as an integer, as in `100`, so they are declared as `int`, and the meters are a fraction, so they are declared as `double`.
-- **Computation:** The type of the literal `0.9144` is `double`, so `yard * 0.9144` is a floating-point multiplication. 100 × 0.9144 = 91.44.
-- **Output:** `%f` prints 6 decimal places, so the result is `91.440000`.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int yard;          // length in yards
-    double meter;      // length in meters
-
-    printf("길이(yd)? ");
-    scanf("%d", &yard);
-
-    meter = yard * 0.9144;     // 1 yd = 0.9144 m
-
-    printf("%d yd = %f m\n", yard, meter);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-길이(yd)? 100
-100 yd = 91.440000 m
-```
+**Approach:** The length in meters is yards × 0.9144. In keeping with the topic of this problem, the conversion factor 0.9144 is written directly in the expression as a literal constant ([Chapter 3, Section 4.1](Concepts_Lecture.md#41-literal-constants)). Following the sample run, the yards are declared as `int` and the meters as `double`, and since the type of the literal `0.9144` is `double`, `yard * 0.9144` is a floating-point multiplication. `%f` prints 6 decimal places, so 100 × 0.9144 = 91.44 is printed as `91.440000`.
 
 > **Note:** Writing a literal constant directly keeps the code short, but when the same value is used in several places or its meaning should be visible, a symbolic constant, such as the macro constant of Exercise 16 or the `const` variable of Exercise 17, makes the program easier to modify and to understand (Exercise 6).
 
@@ -626,42 +438,9 @@ int main(void)
 
 ### Solution
 
-**Approach:** `#define CM_PER_INCH 2.54` gives the conversion factor a name, and the length in centimeters is computed as inches × `CM_PER_INCH` ([Chapter 3, Section 4.2](Concepts_Lecture.md#42-define-macro-constants)). The sample run prints the inches to 2 decimal places, as in `10.00`, so both the inches and the centimeters are declared as `double`.
+**Approach:** `#define CM_PER_INCH 2.54` gives the conversion factor a name, and the length in centimeters is computed as inches × `CM_PER_INCH` ([Chapter 3, Section 4.2](Concepts_Lecture.md#42-define-macro-constants)). The preprocessor turns `inch * CM_PER_INCH` into `inch * 2.54` before compilation, so at run time the program behaves the same as if the literal were written directly. The sample run prints the inches to 2 decimal places, as in `10.00`, so both the inches and the centimeters are declared as `double` and printed with `%.2f in = %.2f cm`.
 
-- **Macro definition:** A `#define` statement is a preprocessor statement, so no semicolon is written at its end. Written as `#define CM_PER_INCH 2.54;`, it would turn this program's statement into `cm = inch * 2.54;;`, which only adds an empty statement, but used in the middle of an expression, as on line 13 of Exercise 7, it causes a syntax error.
-- **Replacement:** The preprocessor turns `inch * CM_PER_INCH` into `inch * 2.54` before compilation, so at run time the program behaves the same as if the literal were written directly.
-- **Output:** `%.2f in = %.2f cm` prints 10.00 and 25.40.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-#define CM_PER_INCH 2.54       // 1 in = 2.54 cm
-
-int main(void)
-{
-    double inch;       // length in inches
-    double cm;         // length in centimeters
-
-    printf("길이(in)? ");
-    scanf("%lf", &inch);
-
-    cm = inch * CM_PER_INCH;
-
-    printf("%.2f in = %.2f cm\n", inch, cm);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-길이(in)? 10
-10.00 in = 25.40 cm
-```
+> **Caution:** A `#define` statement is a preprocessor statement, so no semicolon is written at its end. Written as `#define CM_PER_INCH 2.54;`, it would turn this program's statement into `cm = inch * 2.54;;`, which only adds an empty statement, but used in the middle of an expression, as on line 13 of Exercise 7, it causes a syntax error.
 
 ---
 
@@ -675,41 +454,7 @@ int main(void)
 
 ### Solution
 
-**Approach:** Symbolic constants include macro constants and `const` variables. Exercise 16 used a macro constant, so this program uses a `const` variable, `const double PYEONG_PER_SQM = 0.3025;`, and computes the area in pyeong as square meters × `PYEONG_PER_SQM` ([Chapter 3, Section 4.3](Concepts_Lecture.md#43-const-variables)).
-
-- **`const` variable:** It must be initialized at declaration, and any later attempt to change its value causes a compile error. Unlike a macro constant, it has a data type (`double`) and is type-checked by the compiler.
-- **Name:** The name of a symbolic constant is written in uppercase letters and underscores to distinguish it from ordinary variables.
-- **Computation and output:** 113 × 0.3025 = 34.1825, and `%.2f` rounds at the third decimal place and prints `34.18`.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    const double PYEONG_PER_SQM = 0.3025;  // 1 square meter = 0.3025 pyeong
-    double sqm;        // area in square meters
-    double pyeong;     // area in pyeong
-
-    printf("아파트의 면적(제곱미터)? ");
-    scanf("%lf", &sqm);
-
-    pyeong = sqm * PYEONG_PER_SQM;
-
-    printf("%.2f 제곱미터 = %.2f 평\n", sqm, pyeong);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-아파트의 면적(제곱미터)? 113
-113.00 제곱미터 = 34.18 평
-```
+**Approach:** Symbolic constants include macro constants and `const` variables. Exercise 16 used a macro constant, so this program uses a `const` variable, `const double PYEONG_PER_SQM = 0.3025;`, and computes the area in pyeong as square meters × `PYEONG_PER_SQM` ([Chapter 3, Section 4.3](Concepts_Lecture.md#43-const-variables)). A `const` variable must be initialized at declaration, any later attempt to change its value causes a compile error, and its name is written in uppercase letters and underscores to distinguish it from ordinary variables. 113 × 0.3025 = 34.1825, and `%.2f` rounds at the third decimal place and prints `34.18`.
 
 > **Note:** Defining a macro constant with `#define PYEONG_PER_SQM 0.3025` instead of the `const` variable gives the same output. The two approaches differ in whether they are type-checked, whether the name is visible in a debugger, and whether the name can be used from the definition to the end of the file or only inside its block ([Chapter 3, Section 4.3](Concepts_Lecture.md#43-const-variables)).
 
@@ -725,55 +470,7 @@ int main(void)
 
 ### Solution
 
-**Approach:** The real number is read into a `double` variable with `%lf`, and the results are printed with the exponent notation format specifier `%e` ([Chapter 3, Section 5.1](Concepts_Lecture.md#51-common-specifiers)).
-
-- **Input:** `%lf` in `scanf` reads both decimal notation such as `12.34` and exponent notation such as `1.234e2` as real numbers, so the two notations need no separate handling. `1.234e2` means $1.234 \times 10^{2}$, that is, 123.4, the same notation as floating-point literals in source code (`5.678e1`) ([Chapter 3, Section 4.1](Concepts_Lecture.md#41-literal-constants)).
-- **Computation:** `x * x` and `x * x * x` give the square and the cube. For an input of 0.3, the square is 0.09 and the cube is 0.027.
-- **Output:** `%e` prints a value in the form `d.dddddde±dd`, that is, one digit before the decimal point, 6 decimal places, and an exponent of at least two digits. 0.09 is $9 \times 10^{-2}$, so it is printed as `9.000000e-02`. With `%E`, an uppercase `E` is printed, as in `9.000000E-02`.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    double x;          // input value
-    double square, cube;
-
-    printf("실수? ");
-    scanf("%lf", &x);  // accepts both 12.34 and 1.234e2
-
-    square = x * x;
-    cube = x * x * x;
-
-    printf("제곱: %e\n", square);
-    printf("세제곱: %e\n", cube);
-
-    return 0;
-}
-```
-
-**Output:** The first run uses the input of the sample run. The second and third runs enter the decimal notation 12.34 and the exponent notation 1.234e2 given in the problem, and $12.34^2 = 152.2756$, $12.34^3 = 1879.080904$ and $123.4^2 = 15227.56$, $123.4^3 = 1879080.904$ are printed rounded to 6 decimal places.
-
-```text wide-ok
-실수? 3.0e-1
-제곱: 9.000000e-02
-세제곱: 2.700000e-02
-```
-
-```text wide-ok
-실수? 12.34
-제곱: 1.522756e+02
-세제곱: 1.879081e+03
-```
-
-```text wide-ok
-실수? 1.234e2
-제곱: 1.522756e+04
-세제곱: 1.879081e+06
-```
+**Approach:** The real number is read into a `double` variable with `%lf`, and the results are printed with the exponent notation format specifier `%e` ([Chapter 2, Section 2.2](../Ch02_C-Program-Basics/Concepts_Lecture.md#22-printf)). `%lf` reads both decimal notation such as `12.34` and exponent notation such as `1.234e2` ($1.234 \times 10^{2}$) as real numbers, so the two notations need no separate handling. `%e` prints a value in the form `d.dddddde±dd`, that is, one digit before the decimal point, 6 decimal places, and an exponent of at least two digits, so 0.09, the square of 0.3, is printed as `9.000000e-02`. With `%E`, an uppercase `E` is printed, as in `9.000000E-02`.
 
 > **Caution:** If a result exceeds the maximum of `double` (about $1.8 \times 10^{308}$), floating-point overflow occurs and the result becomes infinity. Entering `1e200` makes the square $10^{400}$, so both values are printed as `inf` ([Floating-Point Overflow and Underflow in Chapter 3, Section 1.2](Concepts_Lecture.md#floating-point-overflow-and-underflow)).
 

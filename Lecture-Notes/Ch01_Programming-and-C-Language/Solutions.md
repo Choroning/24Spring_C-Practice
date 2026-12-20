@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 1
 
@@ -22,9 +22,8 @@
 - [Exercise 8: The C and C++ Languages](#exercise-8-the-c-and-c-languages)
 - [Exercise 9: The Development Process of a C Program](#exercise-9-the-development-process-of-a-c-program)
 - [Exercise 10: Statements About the Development Process](#exercise-10-statements-about-the-development-process)
-- [Exercise 11: Projects and Solutions in Visual Studio](#exercise-11-projects-and-solutions-in-visual-studio)
-- [Exercise 12: A Program That Prints Version Information](#exercise-12-a-program-that-prints-version-information)
-- [Exercise 13: A Program That Prints the Results of the Four Arithmetic Operations](#exercise-13-a-program-that-prints-the-results-of-the-four-arithmetic-operations)
+- [Exercise 11: A Program That Prints Version Information](#exercise-11-a-program-that-prints-version-information)
+- [Exercise 12: A Program That Prints the Results of the Four Arithmetic Operations](#exercise-12-a-program-that-prints-the-results-of-the-four-arithmetic-operations)
 
 ---
 
@@ -240,43 +239,15 @@
 
 <br>
 
-## Exercise 11: Projects and Solutions in Visual Studio
-
-**Textbook Problem:** Chapter 1 exercise 11
-
-**Problem:** Of six statements about projects and solutions in Visual Studio, choose all the incorrect ones. The options are in [Exercise 11](Exercises.md#exercise-11-projects-and-solutions-in-visual-studio).
-
-### Solution
-
-**Answer:** ①, ⑥
-
-**Explanation:** A project holds the information needed to build one program, and a solution is a workspace that groups and manages related projects ([Chapter 1, Section 3.5](Concepts_Lecture.md#35-integrated-development-environments)).
-
-- **① (incorrect):** The list of source and header files and the compile and link options are stored not in the solution but in the project (the `.vcxproj` file). The solution (the `.sln` file) records which projects are managed together.
-- **② (correct):** Creating a Visual C++ project creates a project file with the `.vcxproj` extension.
-- **③ (correct):** Creating a new project also creates, by default, a solution that contains it.
-- **④ (correct):** In Visual Studio, a project is always contained in and managed through a solution.
-- **⑤ (correct):** Several related projects can be added to one solution and managed together.
-- **⑥ (incorrect):** One solution can hold several projects, so the two do not correspond one to one.
-
----
-
-<br>
-
-## Exercise 12: A Program That Prints Version Information
+## Exercise 11: A Program That Prints Version Information
 
 **Textbook Problem:** Chapter 1 programming assignment 1
 
-**Problem:** In Visual Studio, create an empty project `second` in `C:\work\chap01`, add the source file `second.c` with the given contents, then build and run it. The full problem and source code are in [Exercise 12](Exercises.md#exercise-12-a-program-that-prints-version-information).
+**Problem:** In Visual Studio, create an empty project `second` in `C:\work\chap01`, add the source file `second.c` with the given contents, then build and run it. The full problem and source code are in [Exercise 11](Exercises.md#exercise-11-a-program-that-prints-version-information).
 
 ### Solution
 
-**Approach:** Since the problem gives all the source code, the goal is to practice creating, building, and running a project in Visual Studio ([Chapter 1, Section 3.5](Concepts_Lecture.md#35-integrated-development-environments)).
-
-1. **Create the project:** In [Create a new project], choose Empty Project with the C++, Windows, and Console conditions, and enter `second` as the project name and `C:\work\chap01` as the location. A solution is created along with it.
-2. **Add the source file:** Add a new item to [Source Files] in Solution Explorer and name it `second.c`. Because the extension is `.c`, the file is compiled as C even if the C++ File item is chosen.
-3. **Build:** [Build] → [Build Solution] performs preprocessing, compiling, assembling, and linking at once and produces the executable file `second.exe`.
-4. **Run:** [Debug] → [Start Without Debugging] runs the program, and the result appears in a console window.
+**Approach:** Since the problem gives all the source code, the goal is to practice creating, building, and running a project ([Chapter 1, Section 3.5](Concepts_Lecture.md#35-integrated-development-environments)). In Visual Studio, creating the empty project `second` that meets the conditions creates a solution along with it, and after `second.c` is added, a single build command performs preprocessing, compiling, assembling, and linking to produce the executable file `second.exe`, which is then run.
 
 Each line of the source code does the following ([Chapter 2, Section 1.1](../Ch02_C-Program-Basics/Concepts_Lecture.md#11-program-structure)).
 
@@ -312,15 +283,15 @@ Version : 1.0
 
 <br>
 
-## Exercise 13: A Program That Prints the Results of the Four Arithmetic Operations
+## Exercise 12: A Program That Prints the Results of the Four Arithmetic Operations
 
 **Textbook Problem:** Chapter 1 programming assignment 2
 
-**Problem:** In Visual Studio, create an empty project `calculator` in `C:\work\chap01`, add the source file `calculator.c`, which prints the results of the four arithmetic operations on 55 and 33, then build and run it. The full problem and source code are in [Exercise 13](Exercises.md#exercise-13-a-program-that-prints-the-results-of-the-four-arithmetic-operations).
+**Problem:** In Visual Studio, create an empty project `calculator` in `C:\work\chap01`, add the source file `calculator.c`, which prints the results of the four arithmetic operations on 55 and 33, then build and run it. The full problem and source code are in [Exercise 12](Exercises.md#exercise-12-a-program-that-prints-the-results-of-the-four-arithmetic-operations).
 
 ### Solution
 
-**Approach:** Creating, building, and running the project follows the same procedure as Exercise 12. This program shows that `printf` converts the value of each following argument to a decimal integer and prints it in place of a `%d` in the format string ([Chapter 2, Section 2.2](../Ch02_C-Program-Basics/Concepts_Lecture.md#22-printf)).
+**Approach:** Creating, building, and running the project follows the same procedure as Exercise 11. This program shows that `printf` converts the value of each following argument to a decimal integer and prints it in place of a `%d` in the format string ([Chapter 2, Section 2.2](../Ch02_C-Program-Basics/Concepts_Lecture.md#22-printf)).
 
 - **Format string:** In `"55 + 33 = %d\n"`, the characters other than `%d`, `55 + 33 = `, are printed as they are. That part is a string, so it is not computed.
 - **Argument:** The second argument `55 + 33` is an expression, so it is evaluated before the function is called and 88 goes in place of `%d`.

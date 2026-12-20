@@ -2,11 +2,11 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-10-27
+> **Last Updated:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 1
 
-Exercises 1-11 are exercises 1-11 of Chapter 1 of the textbook, and Exercises 12 and 13 are programming assignments 1 and 2 of Chapter 1.
+Exercises 1-10 are exercises 1-10 of Chapter 1 of the textbook, and Exercises 11 and 12 are programming assignments 1 and 2 of Chapter 1.
 
 ---
 
@@ -24,9 +24,8 @@ Exercises 1-11 are exercises 1-11 of Chapter 1 of the textbook, and Exercises 12
 - [Exercise 8: The C and C++ Languages](#exercise-8-the-c-and-c-languages)
 - [Exercise 9: The Development Process of a C Program](#exercise-9-the-development-process-of-a-c-program)
 - [Exercise 10: Statements About the Development Process](#exercise-10-statements-about-the-development-process)
-- [Exercise 11: Projects and Solutions in Visual Studio](#exercise-11-projects-and-solutions-in-visual-studio)
-- [Exercise 12: A Program That Prints Version Information](#exercise-12-a-program-that-prints-version-information)
-- [Exercise 13: A Program That Prints the Results of the Four Arithmetic Operations](#exercise-13-a-program-that-prints-the-results-of-the-four-arithmetic-operations)
+- [Exercise 11: A Program That Prints Version Information](#exercise-11-a-program-that-prints-version-information)
+- [Exercise 12: A Program That Prints the Results of the Four Arithmetic Operations](#exercise-12-a-program-that-prints-the-results-of-the-four-arithmetic-operations)
 
 ---
 
@@ -200,26 +199,7 @@ flowchart LR
 
 <br>
 
-## Exercise 11: Projects and Solutions in Visual Studio
-
-**Textbook Problem:** Chapter 1 exercise 11
-
-**Problem:** Choose all the incorrect statements about projects and solutions in Visual Studio.
-
-- ① A solution contains the information on source files and header files, and the compile and link options.
-- ② Creating a project creates a file with the `.vcxproj` extension.
-- ③ When a project is created, a solution is created with it by default.
-- ④ A project must belong to a solution.
-- ⑤ Several related projects can be grouped and managed in a solution.
-- ⑥ Solutions and projects correspond one to one. That is, there is one project per solution.
-
-**[Solution](Solutions.md#exercise-11-projects-and-solutions-in-visual-studio)**
-
----
-
-<br>
-
-## Exercise 12: A Program That Prints Version Information
+## Exercise 11: A Program That Prints Version Information
 
 **Textbook Problem:** Chapter 1 programming assignment 1
 
@@ -252,13 +232,13 @@ Date    : 2022.1.1
 Version : 1.0
 ```
 
-**[Solution](Solutions.md#exercise-12-a-program-that-prints-version-information)**
+**[Solution](Solutions.md#exercise-11-a-program-that-prints-version-information)**
 
 ---
 
 <br>
 
-## Exercise 13: A Program That Prints the Results of the Four Arithmetic Operations
+## Exercise 12: A Program That Prints the Results of the Four Arithmetic Operations
 
 **Textbook Problem:** Chapter 1 programming assignment 2
 
@@ -293,4 +273,4 @@ int main(void)
 55 / 33 = 1
 ```
 
-**[Solution](Solutions.md#exercise-13-a-program-that-prints-the-results-of-the-four-arithmetic-operations)**
+**[Solution](Solutions.md#exercise-12-a-program-that-prints-the-results-of-the-four-arithmetic-operations)**
