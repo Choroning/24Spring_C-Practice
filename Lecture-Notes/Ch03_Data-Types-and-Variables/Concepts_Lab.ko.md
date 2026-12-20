@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > 문제풀이 중심의 C언어 연습, 김용일과 강문설, Ch 3
 
@@ -32,8 +32,6 @@
 - [5. scanf 사용 시의 주의 사항](#5-scanf-사용-시의-주의-사항)
   - [5.1 C4996 경고](#51-c4996-경고)
   - [5.2 입력 버퍼와 형식 문자열의 공백](#52-입력-버퍼와-형식-문자열의-공백)
-  - [5.3 C6031 경고](#53-c6031-경고)
-  - [5.4 scanf_s](#54-scanf_s)
 - [6. 실습 문제](#6-실습-문제)
   - [6.1 실수 세 개의 출력 형식 지정](#61-실수-세-개의-출력-형식-지정)
   - [6.2 두 정수의 합](#62-두-정수의-합)
@@ -356,7 +354,7 @@ int main()
 }
 ```
 
-Visual Studio의 오류 목록에는 오류로 처리된 C4996 경고(`'scanf': This function or variable may be unsafe. Consider using scanf_s instead.`)와 C6031 경고(반환 값이 무시되었습니다)가 나타나며, 실행할 때 드러나는 입력 버퍼 문제도 있다.
+3을 입력하고 Enter를 누르면 `scanf("%d", &data);`는 정수 3의 2진수 값을 `data`의 메모리 시작 주소 `&data`에 저장하며, 그 전까지 `data`에는 쓰레기 값이 들어 있다. Visual Studio의 오류 목록에는 오류로 처리된 C4996 경고(`'scanf': This function or variable may be unsafe. Consider using scanf_s instead.`)와 C6031 경고(반환 값이 무시되었습니다)가 나타나며, 실행할 때 드러나는 입력 버퍼 문제도 있다.
 
 ### 5.1 C4996 경고
 
@@ -365,10 +363,11 @@ Visual Studio(MSVC)는 `scanf`가 입력의 길이를 검사하지 않아 버퍼
 ```c
 #define _CRT_SECURE_NO_WARNINGS      // solution 1: a macro the MSVC headers check
 // #pragma warning(disable:4996)    // solution 2: turn off warning C4996
+#pragma warning(disable:6031)       // hides C6031 (return value)
 #include <stdio.h>
 ```
 
-`_CRT_SECURE_NO_WARNINGS`는 MSVC의 헤더 파일이 검사하는 매크로이므로 `#include <stdio.h>`보다 먼저 정의해야 효과가 있다. 프로젝트 속성에서 SDL 검사를 "아니요"로 바꾸면 C4996이 오류가 아닌 경고로 남는다.
+`_CRT_SECURE_NO_WARNINGS`는 MSVC의 헤더 파일이 검사하는 매크로이므로 `#include <stdio.h>`보다 먼저 정의해야 효과가 있다. 프로젝트 속성에서 SDL 검사를 "아니요"로 바꾸면 C4996이 오류가 아닌 경고로 남는다. 함께 나타나는 C6031은 코드 분석기가 `scanf`의 반환값(값을 저장한 항목의 개수)을 쓰지 않았다고 알리는 경고이다. 반환값을 검사하면 숫자가 아닌 입력 같은 실패를 알아낼 수 있지만, 쓰지 않아도 C 표준에 맞으므로 컴파일과 실행에는 문제가 없으며 위의 `#pragma warning(disable:6031)`로 경고를 숨긴다. 경고가 권하는 `scanf_s`는 숫자 변환에서는 `scanf`와 같이 쓰지만 `%c`, `%s`에는 `scanf_s(" %c", &ch, 1);`처럼 버퍼의 크기를 함께 넘겨야 하고, C11의 선택 사항인 부록 K에 속하여 gcc와 clang의 표준 라이브러리에는 대개 없다([9장 2.2절](../Ch09_Strings/Concepts_Lecture.ko.md#22-strcpy--strncpy)).
 
 > **참고:** C4996은 C 표준의 문제가 아니라 Microsoft 컴파일러의 정책이다. gcc와 clang은 `scanf`에 이런 경고를 내지 않으며, `_CRT_SECURE_NO_WARNINGS` 매크로와 `#pragma warning`은 아무 효과가 없다. 그래서 이 노트의 예제 코드는 `#define _CRT_SECURE_NO_WARNINGS`를 두어 Visual Studio와 다른 컴파일러에서 모두 그대로 컴파일되게 한다.
 
@@ -400,36 +399,6 @@ input ch: num: 5, ch: 10
 ```
 
 `ch`에 줄바꿈 문자의 코드 10이 저장되어, 문자를 입력받지 않고 바로 다음 줄이 실행되었다. 형식 문자열에서 `" %c"`처럼 변환 앞에 공백을 하나 넣으면 `scanf`가 공백 문자를 모두 건너뛴 뒤 읽으므로 이 문제가 없어진다. 숫자 변환에는 공백이 없어도 되지만, 항상 `" %d"`처럼 공백을 넣는 습관을 들이면 `%c`를 섞어 쓸 때의 실수를 막을 수 있다.
-
-### 5.3 C6031 경고
-
-C6031은 Visual Studio의 코드 분석기가 `scanf`의 반환값을 사용하지 않았다고 알리는 경고이다. `scanf`는 값을 저장한 항목의 개수를 반환하므로, 이 값을 검사하면 숫자가 아닌 입력 같은 실패를 알아낼 수 있다. 반환값을 쓰지 않는 코드는 C 표준에 맞으므로 컴파일과 실행에는 문제가 없으며, 경고를 숨기려면 맨 위에 `#pragma warning(disable:6031)`을 추가한다.
-
-```c
-#pragma warning(disable:4996)      // or: #define _CRT_SECURE_NO_WARNINGS
-#pragma warning(disable:6031)
-#include <stdio.h>
-int main()
-{
-    int data;
-    printf("input data: ");        // prompt
-    scanf(" %d", &data);           // read an integer from the console
-    printf("data: %d \n", data);
-}
-```
-
-```text
-input data: 3
-data: 3 
-```
-
-`scanf(" %d", &data);`는 3을 입력하고 Enter를 누르면 정수 3의 2진수 값을 `data`의 메모리 시작 주소 `&data`에 저장한다. 그 전까지 `data`에는 쓰레기 값이 들어 있다.
-
-### 5.4 scanf_s
-
-`scanf` 대신 `scanf_s`를 써도 된다. `%d`처럼 숫자를 읽는 변환에서는 두 함수의 사용법과 동작이 같고, `scanf_s`를 쓰면 C4996 관련 코드를 추가하지 않아도 된다. 다만 `%c`, `%s`로 문자나 문자열을 읽을 때는 `scanf_s(" %c", &ch, 1);`처럼 버퍼의 크기를 인자로 함께 넘겨야 한다.
-
-> **주의:** `scanf_s`는 Microsoft의 라이브러리가 제공하며, C11 표준에서는 구현이 선택적으로 제공하는 부록 K(Annex K)에만 정의되어 있다. gcc와 clang이 쓰는 대부분의 표준 라이브러리는 이를 제공하지 않으므로, `scanf_s`를 쓴 코드는 다른 컴파일러에서 컴파일되지 않을 수 있다.
 
 ---
 
@@ -552,9 +521,9 @@ Enter real num.(double): 34.144
 | `scanf` 형식 지정자 | `%c`, `%d`, `%o`, `%x`로 문자와 정수를 읽고, `float`는 `%f`, `double`은 `%lf`로 읽으며, 변수의 주소를 넘긴다. |
 | `sizeof` | 타입, 변수, 상수의 바이트 수를 구하는 연산자이며, 결과는 `%zu`로 출력한다. 문자 상수의 타입은 `int`이다. |
 | C4996 | MSVC가 `scanf`에 내는 보안 경고이며, `_CRT_SECURE_NO_WARNINGS`나 `#pragma warning(disable:4996)`로 끈다. |
-| 입력 버퍼 | `%c`는 버퍼에 남은 줄바꿈도 읽으므로 `" %c"`처럼 앞에 공백을 넣어 공백 문자를 건너뛴다. |
 | C6031 | `scanf`의 반환값을 쓰지 않았다는 코드 분석 경고이며, 표준 코드에는 문제가 없다. |
 | `scanf_s` | MSVC가 제공하는 함수로, 다른 컴파일러에서는 쓸 수 없을 수 있다. |
+| 입력 버퍼 | `%c`는 버퍼에 남은 줄바꿈도 읽으므로 `" %c"`처럼 앞에 공백을 넣어 공백 문자를 건너뛴다. |
 
 ---
 

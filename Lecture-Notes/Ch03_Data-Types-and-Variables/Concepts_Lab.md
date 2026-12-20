@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 >
 > 문제풀이 중심의 C언어 연습, 김용일과 강문설, Ch 3
 
@@ -32,8 +32,6 @@
 - [5. Cautions When Using scanf](#5-cautions-when-using-scanf)
   - [5.1 Warning C4996](#51-warning-c4996)
   - [5.2 The Input Buffer and Spaces in the Format String](#52-the-input-buffer-and-spaces-in-the-format-string)
-  - [5.3 Warning C6031](#53-warning-c6031)
-  - [5.4 scanf_s](#54-scanf_s)
 - [6. Practice Problems](#6-practice-problems)
   - [6.1 Setting the Output Format of Three Real Numbers](#61-setting-the-output-format-of-three-real-numbers)
   - [6.2 Sum of Two Integers](#62-sum-of-two-integers)
@@ -356,7 +354,7 @@ int main()
 }
 ```
 
-Visual Studio's error list shows warning C4996 (`'scanf': This function or variable may be unsafe. Consider using scanf_s instead.`), treated as an error, and warning C6031 (return value ignored), and there is also an input buffer problem that shows up at run time.
+When 3 is entered and Enter is pressed, `scanf("%d", &data);` stores the binary value of the integer 3 at `&data`, the starting memory address of `data`, and until then `data` holds a garbage value. Visual Studio's error list shows warning C4996 (`'scanf': This function or variable may be unsafe. Consider using scanf_s instead.`), treated as an error, and warning C6031 (return value ignored), and there is also an input buffer problem that shows up at run time.
 
 ### 5.1 Warning C4996
 
@@ -365,10 +363,11 @@ Visual Studio (MSVC) recommends the security-enhanced `scanf_s` and issues C4996
 ```c
 #define _CRT_SECURE_NO_WARNINGS      // solution 1: a macro the MSVC headers check
 // #pragma warning(disable:4996)    // solution 2: turn off warning C4996
+#pragma warning(disable:6031)       // hides C6031 (return value)
 #include <stdio.h>
 ```
 
-`_CRT_SECURE_NO_WARNINGS` is a macro that the MSVC header files check, so it takes effect only when defined before `#include <stdio.h>`. Setting SDL checks to "No" in the project properties leaves C4996 as a warning instead of an error.
+`_CRT_SECURE_NO_WARNINGS` is a macro that the MSVC header files check, so it takes effect only when defined before `#include <stdio.h>`. Setting SDL checks to "No" in the project properties leaves C4996 as a warning instead of an error. C6031, which appears with it, is a warning from the code analyzer that the return value of `scanf` (the number of items it stored) was not used. Checking the return value detects failures such as input that is not a number, but code that does not use it still conforms to the C standard, so compiling and running are not affected, and the `#pragma warning(disable:6031)` above hides the warning. The `scanf_s` that the warning recommends is used like `scanf` for numeric conversions, but for `%c` and `%s` the size of the buffer must also be passed, as in `scanf_s(" %c", &ch, 1);`, and it belongs to Annex K, which is optional in C11, so the standard libraries used by gcc and clang usually do not have it ([Chapter 9, Section 2.2](../Ch09_Strings/Concepts_Lecture.md#22-strcpy--strncpy)).
 
 > **Note:** C4996 is not a problem of the C standard but a policy of the Microsoft compiler. gcc and clang issue no such warning for `scanf`, and the `_CRT_SECURE_NO_WARNINGS` macro and `#pragma warning` have no effect there. That is why the example code in this note defines `_CRT_SECURE_NO_WARNINGS`, so that it compiles unchanged in Visual Studio and in other compilers.
 
@@ -400,36 +399,6 @@ input ch: num: 5, ch: 10
 ```
 
 The code 10 of the newline character was stored in `ch`, and the next line ran at once without reading a character. Putting one space before the conversion in the format string, as in `" %c"`, makes `scanf` skip all white-space characters before reading, which removes the problem. Numeric conversions do not need the space, but the habit of always writing a space, as in `" %d"`, prevents mistakes when `%c` is mixed in.
-
-### 5.3 Warning C6031
-
-C6031 is a warning from Visual Studio's code analyzer that the return value of `scanf` was not used. `scanf` returns the number of items it stored, so checking this value detects failures such as input that is not a number. Code that does not use the return value conforms to the C standard, so compiling and running are not affected, and the warning can be hidden by adding `#pragma warning(disable:6031)` at the top.
-
-```c
-#pragma warning(disable:4996)      // or: #define _CRT_SECURE_NO_WARNINGS
-#pragma warning(disable:6031)
-#include <stdio.h>
-int main()
-{
-    int data;
-    printf("input data: ");        // prompt
-    scanf(" %d", &data);           // read an integer from the console
-    printf("data: %d \n", data);
-}
-```
-
-```text
-input data: 3
-data: 3 
-```
-
-When 3 is entered and Enter is pressed, `scanf(" %d", &data);` stores the binary value of the integer 3 at `&data`, the starting memory address of `data`. Until then, `data` holds a garbage value.
-
-### 5.4 scanf_s
-
-`scanf_s` may be used instead of `scanf`. For conversions that read numbers, such as `%d`, the two functions are used and behave the same, and with `scanf_s` the code for C4996 is not needed. However, when reading a character or a string with `%c` or `%s`, the size of the buffer must also be passed as an argument, as in `scanf_s(" %c", &ch, 1);`.
-
-> **Caution:** `scanf_s` is provided by Microsoft's library and is defined in the C11 standard only in Annex K, which implementations may provide optionally. Most standard libraries used by gcc and clang do not provide it, so code using `scanf_s` may not compile with other compilers.
 
 ---
 
@@ -552,9 +521,9 @@ Enter real num.(double): 34.144
 | `scanf` format specifiers | `%c`, `%d`, `%o`, and `%x` read characters and integers, `float` is read with `%f` and `double` with `%lf`, and the address of the variable is passed. |
 | `sizeof` | An operator that gives the size in bytes of a type, variable, or constant, printed with `%zu`; the type of a character constant is `int`. |
 | C4996 | The security warning MSVC issues for `scanf`, turned off with `_CRT_SECURE_NO_WARNINGS` or `#pragma warning(disable:4996)`. |
-| Input buffer | `%c` also reads a newline left in the buffer, so a space is put before it, as in `" %c"`, to skip white-space characters. |
 | C6031 | A code analysis warning that the return value of `scanf` was not used; standard code has no problem. |
 | `scanf_s` | A function provided by MSVC that may not be available with other compilers. |
+| Input buffer | `%c` also reads a newline left in the buffer, so a space is put before it, as in `" %c"`, to skip white-space characters. |
 
 ---
 

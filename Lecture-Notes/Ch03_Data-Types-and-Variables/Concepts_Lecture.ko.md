@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 3
 
@@ -87,7 +87,7 @@ C에서 모든 변수는 **사용하기 전에** 타입을 선언해야 한다.
 
 *표 1. 부호 있는 정수형의 크기, 범위, 형식 지정자 (32비트 플랫폼)*
 
-`long long`은 C99에 추가된 데이터 타입이다. 64비트 Linux와 macOS에서는 `long`이 8바이트로 `long long`과 범위가 같다. `char`가 부호 있는 형인지 부호 없는 형인지는 구현에 따라 다르며(x86의 Windows, Linux와 macOS는 signed, ARM Linux는 unsigned), 표는 signed인 경우의 범위이다.
+`long long`은 C99에 추가된 데이터 타입이다. 64비트 Linux와 macOS에서는 `long`이 8바이트로 `long long`과 범위가 같다(플랫폼별 데이터 모델은 [13장 2.1절](../Ch13_Standard-Library-and-Modern-C/Concepts_Lecture.ko.md#21-고정-폭-정수)). `char`가 부호 있는 형인지 부호 없는 형인지는 구현에 따라 다르며(x86의 Windows, Linux와 macOS는 signed, ARM Linux는 unsigned), 표는 signed인 경우의 범위이다.
 
 C 표준은 `sizeof(short)` ≤ `sizeof(int)` ≤ `sizeof(long)`을 보장한다.
 
@@ -445,7 +445,7 @@ sign | exponent (131) | mantissa (23 bits)
 = 0100 0001 1011 1101 0000 0000 0000 0000₂ = 0x41BD0000
 ```
 
-> **참고:** **IEEE 754의 세부 규칙.** 0, 무한대, NaN, 비정규화 수를 나타내는 특수한 지수 값까지 모두 외울 필요는 없지만, 구조를 알면 `float`와 `double`의 정밀도와 범위 차이를 설명할 수 있다.
+**IEEE 754의 세부 규칙.** 0, 무한대, NaN, 비정규화 수를 나타내는 특수한 지수 값까지 모두 외울 필요는 없지만, 구조를 알면 `float`와 `double`의 정밀도와 범위 차이를 설명할 수 있다.
 
 ---
 
@@ -676,21 +676,16 @@ FLT_EPSILON = 1.192093e-07, DBL_EPSILON = 2.220446e-16
 
 ### 5.1 주요 지정자
 
+`%d`, `%f`, `%e`(지수 표기), `%c`, `%s`, `%x`, `%X`는 [2장 2.2절의 표 7](../Ch02_C-Program-Basics/Concepts_Lecture.ko.md#22-printf)에 정리되어 있다. 이 장에서 다룬 부호 없는 정수와 진법 표현에는 다음 지정자를 더 쓴다(출력 예시는 값 42와 100 기준).
+
 | 지정자 | 타입 | 출력 예시 |
 |:-----:|:----|:---------|
-| `%d` | `int` (10진수) | `42` |
 | `%u` | `unsigned int` | `100` |
-| `%f` | `float`/`double` | `3.140000` |
-| `%e` | `float`/`double` (지수 표기) | `3.140000e+00` |
-| `%c` | `char` | `A` |
-| `%s` | 문자열 | `hello` |
-| `%x` | `int` (16진수, 소문자) | `2a` |
-| `%X` | `int` (16진수, 대문자) | `2A` |
-| `%#x` | `int` (16진수, `0x` 접두사) | `0x2a` |
 | `%o` | `int` (8진수) | `52` |
+| `%#x` | `int` (16진수, `0x` 접두사) | `0x2a` |
 | `%%` | 리터럴 `%` | `%` |
 
-*표 13. 주요 형식 지정자*
+*표 13. 2장에 더하는 형식 지정자*
 
 ### 5.2 출력 폭과 정렬
 

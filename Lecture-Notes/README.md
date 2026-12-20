@@ -2,7 +2,7 @@
 
 [Repository Guide](../README.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 
 ## Textbook Units
 
@@ -21,10 +21,11 @@
 
 ## Supplementary Units
 
-These units cover major C topics that neither course covered, including the topics of textbook Chapters 11-13, which the classes did not reach.
+These units cover major C topics and the use of a debugger, which neither course covered, including the topics of textbook Chapters 11-13, which the classes did not reach.
 
 | Unit | Topics | Documents |
 |:-----|:-----|:-----|
 | [Chapter 11 Dynamic Memory and Advanced Pointers](Ch11_Dynamic-Memory-and-Advanced-Pointers/) | Memory segments and storage durations, `malloc`, `calloc`, `realloc`, `free`, size calculation and failure handling, memory leaks, dangling pointers, double free, out-of-bounds access, sanitizers and `leaks`, `memcpy`, `memmove`, `memset`, `memcmp`, dynamic arrays, dynamic strings, dynamic 2D arrays, linked lists, double pointers, pointers to arrays, `void` pointers, function pointers, callback functions, complex declarations, `qsort`, `bsearch`, comparison functions | [Lecture notes](Ch11_Dynamic-Memory-and-Advanced-Pointers/Concepts_Lecture.md), [Example code](Ch11_Dynamic-Memory-and-Advanced-Pointers/) |
 | [Chapter 12 File I/O and Program Structure](Ch12_File-IO-and-Program-Structure/) | Command-line arguments (`argc`, `argv`, `strtol`, options, exit status), streams and buffering, text and binary file I/O, error handling (`errno`, `ferror`, cleanup), the preprocessor and macros, header files and separate compilation, storage classes and linkage, compiler options and Makefile | [Lecture notes](Ch12_File-IO-and-Program-Structure/Concepts_Lecture.md), [Example code](Ch12_File-IO-and-Program-Structure/) |
 | [Chapter 13 Standard Library and Modern C](Ch13_Standard-Library-and-Modern-C/) | Standard headers, hosted and freestanding environments, fixed-width integers, `size_t`, `<limits.h>`, `snprintf`, safe input, `assert`, `static_assert`, variadic functions, time measurement, bit-fields, endianness, `volatile`, memory alignment, undefined behavior, sequence points, strict aliasing, major features of C99, C11, C17, and C23, compiler support | [Lecture notes](Ch13_Standard-Library-and-Modern-C/Concepts_Lecture.md), [Example code](Ch13_Standard-Library-and-Modern-C/) |
+| [Chapter 14 Inspecting C Programs with a Debugger](Ch14_Inspecting-C-Programs-with-a-Debugger/) | The role of a debugger, debug information and optimization levels, the LLDB command form, breakpoints, stepping (`step`, `next`, `finish`), conditional breakpoints, variables and expressions, arrays and memory, the call stack and frames, finding the cause of a crash, watchpoints, sanitizers (UBSan, ASan) with a debugger, stack buffer overflows, mapping between GDB and LLDB commands, IDE debuggers, reproducing bugs and regression tests | [Lecture notes](Ch14_Inspecting-C-Programs-with-a-Debugger/Concepts_Lecture.md), [Example code](Ch14_Inspecting-C-Programs-with-a-Debugger/) |

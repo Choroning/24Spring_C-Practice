@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 3
 
@@ -87,7 +87,7 @@ Integer types store whole numbers (no fractional part). C provides integer types
 
 *Table 1. Sizes, ranges, and format specifiers of signed integer types (32-bit platform)*
 
-`long long` is a data type added in C99. On 64-bit Linux and macOS, `long` is 8 bytes and has the same range as `long long`. Whether `char` is signed or unsigned depends on the implementation (signed on x86 Windows, Linux, and macOS; unsigned on ARM Linux), and the table shows the range for signed `char`.
+`long long` is a data type added in C99. On 64-bit Linux and macOS, `long` is 8 bytes and has the same range as `long long` (for the data model of each platform, see [Chapter 13, Section 2.1](../Ch13_Standard-Library-and-Modern-C/Concepts_Lecture.md#21-fixed-width-integers)). Whether `char` is signed or unsigned depends on the implementation (signed on x86 Windows, Linux, and macOS; unsigned on ARM Linux), and the table shows the range for signed `char`.
 
 The C standard guarantees: `sizeof(short)` ≤ `sizeof(int)` ≤ `sizeof(long)`.
 
@@ -445,7 +445,7 @@ sign | exponent (131) | mantissa (23 bits)
 = 0100 0001 1011 1101 0000 0000 0000 0000₂ = 0x41BD0000
 ```
 
-> **Note:** **Details of IEEE 754.** There is no need to memorize every special exponent value used for zero, infinity, NaN, and denormalized numbers, but knowing the structure explains why precision and range differ between `float` and `double`.
+**Details of IEEE 754.** There is no need to memorize every special exponent value used for zero, infinity, NaN, and denormalized numbers, but knowing the structure explains why precision and range differ between `float` and `double`.
 
 ---
 
@@ -676,21 +676,16 @@ Format specifiers control how `printf` and `scanf` interpret data.
 
 ### 5.1 Common Specifiers
 
+`%d`, `%f`, `%e` (scientific), `%c`, `%s`, `%x`, and `%X` are listed in [Table 7 of Chapter 2, Section 2.2](../Ch02_C-Program-Basics/Concepts_Lecture.md#22-printf). The unsigned integers and number bases covered in this chapter use the following additional specifiers (example outputs are for the values 42 and 100).
+
 | Specifier | Type | Example Output |
 |:---------:|:-----|:---------------|
-| `%d` | `int` (decimal) | `42` |
 | `%u` | `unsigned int` | `100` |
-| `%f` | `float`/`double` | `3.140000` |
-| `%e` | `float`/`double` (scientific) | `3.140000e+00` |
-| `%c` | `char` | `A` |
-| `%s` | string | `hello` |
-| `%x` | `int` (hex, lowercase) | `2a` |
-| `%X` | `int` (hex, uppercase) | `2A` |
-| `%#x` | `int` (hex with `0x` prefix) | `0x2a` |
 | `%o` | `int` (octal) | `52` |
+| `%#x` | `int` (hex with `0x` prefix) | `0x2a` |
 | `%%` | literal `%` | `%` |
 
-*Table 13. Common format specifiers*
+*Table 13. Format specifiers added to Chapter 2*
 
 ### 5.2 Width and Alignment
 

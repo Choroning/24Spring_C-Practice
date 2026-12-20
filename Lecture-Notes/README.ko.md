@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../README.ko.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-12-20
 
 ## 교재 단원
 
@@ -21,10 +21,11 @@
 
 ## 보충 단원
 
-두 과목의 수업에서 다루지 않은 C 언어의 주요 주제를 보충한 단원이며, 수업에서 진행하지 않은 교재 11~13장의 주제도 이 단원들에서 다룹니다.
+두 과목의 수업에서 다루지 않은 C 언어의 주요 주제와 디버거 사용법을 보충한 단원이며, 수업에서 진행하지 않은 교재 11\~13장의 주제도 이 단원들에서 다룹니다.
 
 | 단원 | 주제 | 문서 |
 |:-----|:-----|:-----|
 | [11장 동적 메모리와 포인터 심화](Ch11_Dynamic-Memory-and-Advanced-Pointers/) | 메모리 영역과 저장 기간, `malloc`, `calloc`, `realloc`, `free`, 크기 계산과 실패 처리, 메모리 누수, 댕글링 포인터, 이중 해제, 범위 초과, 새니타이저와 `leaks`, `memcpy`, `memmove`, `memset`, `memcmp`, 동적 배열, 동적 문자열, 동적 2차원 배열, 연결 리스트, 이중 포인터, 배열 포인터, `void` 포인터, 함수 포인터, 콜백 함수, 복잡한 선언, `qsort`, `bsearch`, 비교 함수 | [강의 노트](Ch11_Dynamic-Memory-and-Advanced-Pointers/Concepts_Lecture.ko.md), [예제 코드](Ch11_Dynamic-Memory-and-Advanced-Pointers/) |
 | [12장 파일 입출력과 프로그램 구성](Ch12_File-IO-and-Program-Structure/) | 명령행 인수(`argc`, `argv`, `strtol`, 옵션, 종료 상태), 스트림과 버퍼링, 텍스트 파일과 이진 파일 입출력, 오류 처리(`errno`, `ferror`, 자원 정리), 전처리기와 매크로, 헤더 파일과 분할 컴파일, 저장 부류와 연결, 컴파일 옵션과 Makefile | [강의 노트](Ch12_File-IO-and-Program-Structure/Concepts_Lecture.ko.md), [예제 코드](Ch12_File-IO-and-Program-Structure/) |
 | [13장 표준 라이브러리와 모던 C](Ch13_Standard-Library-and-Modern-C/) | 표준 헤더, 호스트 환경과 프리스탠딩 환경, 고정 폭 정수, `size_t`, `<limits.h>`, `snprintf`, 안전한 입력, `assert`, `static_assert`, 가변 인수 함수, 시간 측정, 비트 필드, 엔디언, `volatile`, 메모리 정렬, 정의되지 않은 동작, 순서점, 엄격한 앨리어싱, C99, C11, C17, C23의 주요 기능, 컴파일러 지원 현황 | [강의 노트](Ch13_Standard-Library-and-Modern-C/Concepts_Lecture.ko.md), [예제 코드](Ch13_Standard-Library-and-Modern-C/) |
+| [14장 디버거로 C 프로그램 들여다보기](Ch14_Inspecting-C-Programs-with-a-Debugger/) | 디버거의 역할, 디버그 정보와 최적화 수준, lldb의 명령 형식, 중단점, 한 줄 실행(`step`, `next`, `finish`), 조건부 중단점, 변수와 식, 배열과 메모리, 호출 스택과 프레임, 비정상 종료의 원인 찾기, 감시점, 새니타이저(UBSan, ASan)와 디버거, 스택 버퍼 오버플로, gdb와 lldb의 명령 대응, IDE의 디버거, 버그의 재현과 회귀 테스트 | [강의 노트](Ch14_Inspecting-C-Programs-with-a-Debugger/Concepts_Lecture.ko.md), [예제 코드](Ch14_Inspecting-C-Programs-with-a-Debugger/) |

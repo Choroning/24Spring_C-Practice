@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 4
 
@@ -715,43 +715,7 @@ z = f2
 
 ### 풀이
 
-**접근 방법:** 질량과 부피를 `double` 변수에 읽고, 실수 나눗셈 한 번으로 밀도를 구한다([4장 2.2절](Concepts_Lecture.ko.md#22-정수-나눗셈-vs-실수-나눗셈)).
-
-- **입력:** `scanf`에서 `double`은 `%lf`로 읽는다([2장 2.3절](../Ch02_C-Program-Basics/Concepts_Lecture.ko.md#23-scanf)). `33`처럼 소수점 없이 입력해도 33.0으로 저장된다.
-- **계산:** 두 피연산자가 모두 `double`이므로 `mass / volume`은 실수 나눗셈이다. 33 / 400 = 0.0825이다.
-- **출력:** `%f`는 소수점 아래 6자리를 출력하므로 `0.082500`이 된다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    double mass;     // mass in grams
-    double volume;   // volume in cubic centimeters
-    double density;  // density in g/cm^3
-
-    printf("질량(g)? ");
-    scanf("%lf", &mass);
-    printf("부피(세제곱센티미터)? ");
-    scanf("%lf", &volume);
-
-    density = mass / volume;
-    printf("밀도: %f\n", density);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-질량(g)? 33
-부피(세제곱센티미터)? 400
-밀도: 0.082500
-```
+**접근 방법:** 질량과 부피를 `double` 변수에 `%lf`로 읽고([2장 2.3절](../Ch02_C-Program-Basics/Concepts_Lecture.ko.md#23-scanf)), 실수 나눗셈 한 번으로 밀도를 구한다([4장 2.2절](Concepts_Lecture.ko.md#22-정수-나눗셈-vs-실수-나눗셈)). 두 피연산자가 모두 `double`이므로 `mass / volume`은 실수 나눗셈이며, 33 / 400 = 0.0825를 `%f`가 소수점 아래 6자리로 출력하여 `0.082500`이 된다. 입력, 계산, 출력의 구조는 [연습 문제 19](#연습-문제-19-화씨-온도를-섭씨-온도로-변환)의 코드와 같다.
 
 > **주의:** 부피로 0을 입력하면 0으로 나누게 된다. IEEE 754 실수를 쓰는 환경에서 실수 나눗셈은 0으로 나누어도 프로그램이 멈추지 않고 무한대를 내므로 `inf`가 출력된다. 실제 물체의 부피는 0보다 크므로, 입력을 검사하려면 5장의 `if`문을 쓴다.
 
@@ -773,41 +737,7 @@ int main(void)
 
 ### 풀이
 
-**접근 방법:** 단가 190원을 매크로 상수 `PRICE_PER_KWH`로 정의하고, 사용량에 곱한다([3장 4.2절](../Ch03_Data-Types-and-Variables/Concepts_Lecture.ko.md#42-매크로-상수-define)).
-
-- **매크로 상수:** 코드에 190을 직접 쓰는 대신 이름을 붙이면 수의 의미가 드러나고, 단가가 바뀔 때 한 곳만 고치면 된다.
-- **계산:** 사용량은 실행 예시처럼 정수로 읽으므로 `usage * PRICE_PER_KWH`는 `int` 곱셈이다. 375 × 190 = 71250이다.
-- **출력:** `%d` 뒤에 `원`을 붙여 `전기 요금: 71250원`으로 출력한다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-#define PRICE_PER_KWH 190  // charge per kWh in won
-
-int main(void)
-{
-    int usage;  // monthly usage in kWh
-    int fee;    // electricity bill in won
-
-    printf("월 사용량(kWh)? ");
-    scanf("%d", &usage);
-
-    fee = usage * PRICE_PER_KWH;
-    printf("전기 요금: %d원\n", fee);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-월 사용량(kWh)? 375
-전기 요금: 71250원
-```
+**접근 방법:** 단가 190원을 매크로 상수 `PRICE_PER_KWH`로 정의하고, 사용량에 곱한다([3장 4.2절](../Ch03_Data-Types-and-Variables/Concepts_Lecture.ko.md#42-매크로-상수-define)). 코드에 190을 직접 쓰는 대신 이름을 붙이면 수의 의미가 드러나고, 단가가 바뀔 때 한 곳만 고치면 된다. 사용량은 실행 예시처럼 정수로 읽으므로 `usage * PRICE_PER_KWH`는 `int` 곱셈이며, 375 × 190 = 71250에 `%d` 뒤의 `원`을 붙여 `전기 요금: 71250원`으로 출력한다.
 
 ---
 
@@ -821,44 +751,7 @@ int main(void)
 
 ### 풀이
 
-**접근 방법:** 요금 변수 `fee`에 기본 요금을 먼저 읽은 뒤, 복합 대입 연산자 `+=`로 사용량 요금을 더한다([4장 7.1절](Concepts_Lecture.ko.md#71-단순-대입과-복합-대입)). 단가는 연습 문제 16과 같이 매크로 상수로 둔다.
-
-- **입력:** `scanf("%d", &fee);`로 기본 요금을 `fee`에 바로 읽는다. 이 시점의 `fee`는 기본 요금이다.
-- **복합 대입:** `fee += usage * PRICE_PER_KWH;`는 `fee = fee + usage * PRICE_PER_KWH;`와 같다. `+=`는 `*`보다 우선순위가 낮으므로 사용량 요금 71250이 먼저 계산되고, 2500 + 71250 = 73750이 `fee`에 저장된다.
-- **출력:** 연습 문제 16과 같은 형식이다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-#define PRICE_PER_KWH 190  // charge per kWh in won
-
-int main(void)
-{
-    int fee;    // starts as the basic charge, then the usage charge is added
-    int usage;  // monthly usage in kWh
-
-    printf("기본 요금? ");
-    scanf("%d", &fee);
-    printf("월 사용량(kWh)? ");
-    scanf("%d", &usage);
-
-    fee += usage * PRICE_PER_KWH;  // fee = fee + usage * PRICE_PER_KWH
-    printf("전기 요금: %d원\n", fee);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-기본 요금? 2500
-월 사용량(kWh)? 375
-전기 요금: 73750원
-```
+**접근 방법:** 요금 변수 `fee`에 기본 요금을 먼저 읽은 뒤, 복합 대입 연산자 `+=`로 사용량 요금을 더한다([4장 7.1절](Concepts_Lecture.ko.md#71-단순-대입과-복합-대입)). 단가는 연습 문제 16과 같이 매크로 상수로 둔다. `fee += usage * PRICE_PER_KWH;`는 `fee = fee + usage * PRICE_PER_KWH;`와 같고, `+=`는 `*`보다 우선순위가 낮으므로 사용량 요금 71250이 먼저 계산되어 2500 + 71250 = 73750이 `fee`에 저장된다. 출력은 연습 문제 16과 같은 형식이다.
 
 ---
 
@@ -1034,44 +927,9 @@ int main(void)
 
 ### 풀이
 
-**접근 방법:** 입력이 정수이므로 캐스트 연산자로 분자를 `double`로 바꾸어 실수 나눗셈이 되게 한다([4장 9.2절](Concepts_Lecture.ko.md#92-캐스트-연산자)).
+**접근 방법:** 입력이 정수이므로 캐스트 연산자로 분자를 `double`로 바꾸어 실수 나눗셈이 되게 한다([4장 9.2절](Concepts_Lecture.ko.md#92-캐스트-연산자)). `(double)solute / (solvent + solute) * 100`에서 캐스트는 `solute`에만 적용되지만, 나눗셈의 한쪽이 `double`이므로 `(solvent + solute)`도 `double`로 변환되어 24.0 / 224 × 100 = 10.714...가 된다. 형식 문자열에서 `%`는 변환 지정의 시작이므로 글자 `%`는 `%%`로 쓰며([3장 5.1절](../Ch03_Data-Types-and-Variables/Concepts_Lecture.ko.md#51-주요-지정자)), `"%.2f %%"`는 `10.71 %`를 출력한다.
 
-- **정수 나눗셈의 함정:** `solute / (solvent + solute) * 100`은 24 / 224 = 0이 먼저 계산되어 0이 된다. `solute * 100 / (solvent + solute)`는 2400 / 224 = 10이 되어 소수 부분을 잃는다.
-- **캐스트:** `(double)solute / (solvent + solute) * 100`에서 캐스트는 `solute`에만 적용되지만, 나눗셈의 한쪽이 `double`이므로 `(solvent + solute)`도 `double`로 변환되어 실수 나눗셈이 된다. 24.0 / 224 × 100 = 10.714...이다. `(double)(solute / (solvent + solute))`처럼 나눗셈 전체를 캐스트하면 정수 나눗셈이 먼저 끝난 0을 변환하므로 0.0이 된다.
-- **`%` 출력:** 형식 문자열에서 `%`는 변환 지정의 시작이므로, 글자 `%`를 출력하려면 `%%`로 쓴다([3장 5.1절](../Ch03_Data-Types-and-Variables/Concepts_Lecture.ko.md#51-주요-지정자)). `"%.2f %%"`는 `10.71 %`를 출력한다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int solvent;           // mass of the solvent in grams
-    int solute;            // mass of the solute in grams
-    double concentration;  // percent concentration
-
-    printf("용매(g)? ");
-    scanf("%d", &solvent);
-    printf("용질(g)? ");
-    scanf("%d", &solute);
-
-    // the cast makes the division a floating-point division
-    concentration = (double)solute / (solvent + solute) * 100;
-    printf("농도: %.2f %%\n", concentration);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-용매(g)? 200
-용질(g)? 24
-농도: 10.71 %
-```
+> **주의:** **정수 나눗셈과 캐스트의 위치.** `solute / (solvent + solute) * 100`은 24 / 224 = 0이 먼저 계산되어 0이 되고, `solute * 100 / (solvent + solute)`는 2400 / 224 = 10이 되어 소수 부분을 잃는다. `(double)(solute / (solvent + solute))`처럼 나눗셈 전체를 캐스트하면 정수 나눗셈이 먼저 끝난 0을 변환하므로 0.0이 된다.
 
 > **주의:** 용매와 용질을 모두 0으로 입력하면 0.0을 0으로 나누므로, IEEE 754 환경에서 결과가 `nan`(Not a Number)이 된다. 용액의 질량은 0보다 크다고 가정한다.
 
@@ -1107,47 +965,9 @@ int main(void)
 
 ### 풀이
 
-**접근 방법:** 에누리 금액은 가격 × 할인율 / 100이고, 할인가는 가격에서 에누리 금액을 뺀 값이다. 계산은 캐스트로 `double`에서 하고, 원 단위의 결과는 다시 캐스트로 정수로 만든다([4장 9.2절](Concepts_Lecture.ko.md#92-캐스트-연산자)).
+**접근 방법:** 에누리 금액은 가격 × 할인율 / 100이고, 할인가는 가격에서 에누리 금액을 뺀 값이다. 계산은 캐스트로 `double`에서 하고, 원 단위의 결과는 다시 캐스트로 정수로 만든다([4장 9.2절](Concepts_Lecture.ko.md#92-캐스트-연산자)). `(double)price * rate / 100`은 곱셈과 나눗셈이 모두 `double`로 계산되어 12000.0 × 25 / 100 = 3000.0이 되고, 바깥쪽 `(int)` 캐스트가 소수 부분을 버리고 `int`로 변환한다. 할인가는 12000 - 3000 = 9000이며, 입력 안내의 `%`는 `printf`의 형식 문자열 안에 있으므로 `%%`로 쓴다.
 
-- **정수 나눗셈의 함정:** `rate / 100 * price`로 쓰면 25 / 100 = 0이 먼저 계산되어 에누리 금액이 항상 0이 된다.
-- **계산:** `(double)price * rate / 100`은 캐스트한 `price`가 `double`이므로 곱셈과 나눗셈이 모두 `double`로 계산된다. 12000.0 × 25 / 100 = 3000.0이다. `int`끼리 곱하면 가격이 1억 원이고 할인율이 25%일 때 곱 25억이 `int`의 최댓값(약 21억)을 넘지만, `double`로 계산하면 이런 오버플로가 없다.
-- **원 단위 변환:** 바깥쪽 `(int)` 캐스트는 계산 결과의 소수 부분을 버리고 `int`로 변환한다. 캐스트 없이 `double` 값을 `int` 변수에 대입해도 같은 변환이 일어나지만, 캐스트로 쓰면 소수 부분을 버리는 의도가 코드에 드러난다.
-- **출력:** 할인가는 12000 - 3000 = 9000이다. 입력 안내의 `%`는 `printf`의 형식 문자열 안에 있으므로 `%%`로 쓴다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int price;       // price of the product in won
-    int rate;        // discount rate in percent
-    int discount;    // discount amount in won
-    int sale_price;  // discounted price in won
-
-    printf("제품의 가격? ");
-    scanf("%d", &price);
-    printf("할인율(%%)? ");
-    scanf("%d", &rate);
-
-    // compute in double, then drop the fraction of a won
-    discount = (int)((double)price * rate / 100);
-    sale_price = price - discount;
-    printf("할인가: %d원 (%d원 할인)\n", sale_price, discount);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-제품의 가격? 12000
-할인율(%)? 25
-할인가: 9000원 (3000원 할인)
-```
+> **주의:** **정수 나눗셈과 `int` 오버플로.** `rate / 100 * price`로 쓰면 25 / 100 = 0이 먼저 계산되어 에누리 금액이 항상 0이 된다. 또 `int`끼리 곱하면 가격이 1억 원이고 할인율이 25%일 때 곱 25억이 `int`의 최댓값(약 21억)을 넘지만, `double`로 계산하면 이런 오버플로가 없다.
 
 > **참고:** 에누리 금액에 1원 미만이 생기면 `(int)` 캐스트가 소수 부분을 버린다. 9999원에서 15%를 할인하면 에누리 금액은 1499.85원이 아니라 1499원이 되고 할인가는 8500원이다. 반올림하려면 `(int)((double)price * rate / 100 + 0.5)`처럼 0.5를 더한 뒤 소수 부분을 버린다.
 

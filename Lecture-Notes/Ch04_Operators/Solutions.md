@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 4
 
@@ -715,43 +715,7 @@ z = f2
 
 ### Solution
 
-**Approach:** Read the mass and the volume into `double` variables and compute the density with one floating-point division ([Chapter 4, Section 2.2](Concepts_Lecture.md#22-integer-division-vs-float-division)).
-
-- **Input:** In `scanf`, a `double` is read with `%lf` ([Chapter 2, Section 2.3](../Ch02_C-Program-Basics/Concepts_Lecture.md#23-scanf)). Even an input without a decimal point, such as `33`, is stored as 33.0.
-- **Computation:** Both operands are `double`, so `mass / volume` is a floating-point division. 33 / 400 = 0.0825.
-- **Output:** `%f` prints six digits after the decimal point, giving `0.082500`.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    double mass;     // mass in grams
-    double volume;   // volume in cubic centimeters
-    double density;  // density in g/cm^3
-
-    printf("질량(g)? ");
-    scanf("%lf", &mass);
-    printf("부피(세제곱센티미터)? ");
-    scanf("%lf", &volume);
-
-    density = mass / volume;
-    printf("밀도: %f\n", density);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-질량(g)? 33
-부피(세제곱센티미터)? 400
-밀도: 0.082500
-```
+**Approach:** Read the mass and the volume into `double` variables with `%lf` ([Chapter 2, Section 2.3](../Ch02_C-Program-Basics/Concepts_Lecture.md#23-scanf)) and compute the density with one floating-point division ([Chapter 4, Section 2.2](Concepts_Lecture.md#22-integer-division-vs-float-division)). Both operands are `double`, so `mass / volume` is a floating-point division, and `%f` prints 33 / 400 = 0.0825 with six digits after the decimal point as `0.082500`. The structure of input, computation, and output is the same as in the code of [Exercise 19](#exercise-19-converting-fahrenheit-to-celsius).
 
 > **Caution:** Entering 0 for the volume divides by 0. In an environment that uses IEEE 754 floating-point numbers, floating-point division by 0 does not stop the program but produces infinity, so `inf` is printed. The volume of a real object is greater than 0, so checking the input requires the `if` statement of Chapter 5.
 
@@ -773,41 +737,7 @@ int main(void)
 
 ### Solution
 
-**Approach:** Define the unit price of 190 won as the macro constant `PRICE_PER_KWH` and multiply the usage by it ([Chapter 3, Section 4.2](../Ch03_Data-Types-and-Variables/Concepts_Lecture.md#42-define-macro-constants)).
-
-- **Macro constant:** Giving the number a name instead of writing 190 directly in the code shows its meaning, and when the unit price changes, only one place needs to be edited.
-- **Computation:** The usage is read as an integer, as in the sample run, so `usage * PRICE_PER_KWH` is an `int` multiplication. 375 × 190 = 71250.
-- **Output:** `원` follows `%d`, so the program prints `전기 요금: 71250원`.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-#define PRICE_PER_KWH 190  // charge per kWh in won
-
-int main(void)
-{
-    int usage;  // monthly usage in kWh
-    int fee;    // electricity bill in won
-
-    printf("월 사용량(kWh)? ");
-    scanf("%d", &usage);
-
-    fee = usage * PRICE_PER_KWH;
-    printf("전기 요금: %d원\n", fee);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-월 사용량(kWh)? 375
-전기 요금: 71250원
-```
+**Approach:** Define the unit price of 190 won as the macro constant `PRICE_PER_KWH` and multiply the usage by it ([Chapter 3, Section 4.2](../Ch03_Data-Types-and-Variables/Concepts_Lecture.md#42-define-macro-constants)). Giving the number a name instead of writing 190 directly in the code shows its meaning, and when the unit price changes, only one place needs to be edited. The usage is read as an integer, as in the sample run, so `usage * PRICE_PER_KWH` is an `int` multiplication, and 375 × 190 = 71250 is printed with the `원` after `%d` as `전기 요금: 71250원`.
 
 ---
 
@@ -821,44 +751,7 @@ int main(void)
 
 ### Solution
 
-**Approach:** Read the basic charge into the bill variable `fee` first, and then add the usage charge with the compound assignment operator `+=` ([Chapter 4, Section 7.1](Concepts_Lecture.md#71-simple-and-compound-assignment)). The unit price is a macro constant, as in Exercise 16.
-
-- **Input:** `scanf("%d", &fee);` reads the basic charge directly into `fee`. At this point, `fee` holds the basic charge.
-- **Compound assignment:** `fee += usage * PRICE_PER_KWH;` is the same as `fee = fee + usage * PRICE_PER_KWH;`. `+=` has lower precedence than `*`, so the usage charge 71250 is computed first, and 2500 + 71250 = 73750 is stored in `fee`.
-- **Output:** The format is the same as in Exercise 16.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-#define PRICE_PER_KWH 190  // charge per kWh in won
-
-int main(void)
-{
-    int fee;    // starts as the basic charge, then the usage charge is added
-    int usage;  // monthly usage in kWh
-
-    printf("기본 요금? ");
-    scanf("%d", &fee);
-    printf("월 사용량(kWh)? ");
-    scanf("%d", &usage);
-
-    fee += usage * PRICE_PER_KWH;  // fee = fee + usage * PRICE_PER_KWH
-    printf("전기 요금: %d원\n", fee);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-기본 요금? 2500
-월 사용량(kWh)? 375
-전기 요금: 73750원
-```
+**Approach:** Read the basic charge into the bill variable `fee` first, and then add the usage charge with the compound assignment operator `+=` ([Chapter 4, Section 7.1](Concepts_Lecture.md#71-simple-and-compound-assignment)). The unit price is a macro constant, as in Exercise 16. `fee += usage * PRICE_PER_KWH;` is the same as `fee = fee + usage * PRICE_PER_KWH;`, and `+=` has lower precedence than `*`, so the usage charge 71250 is computed first, and 2500 + 71250 = 73750 is stored in `fee`. The output format is the same as in Exercise 16.
 
 ---
 
@@ -1034,44 +927,9 @@ int main(void)
 
 ### Solution
 
-**Approach:** Because the inputs are integers, convert the numerator to `double` with the cast operator so that the division is a floating-point division ([Chapter 4, Section 9.2](Concepts_Lecture.md#92-cast-operator)).
+**Approach:** Because the inputs are integers, convert the numerator to `double` with the cast operator so that the division is a floating-point division ([Chapter 4, Section 9.2](Concepts_Lecture.md#92-cast-operator)). In `(double)solute / (solvent + solute) * 100`, the cast applies only to `solute`, but because one side of the division is a `double`, `(solvent + solute)` is also converted to `double`, giving 24.0 / 224 × 100 = 10.714.... In a format string, `%` starts a conversion specification, so the character `%` is written as `%%` ([Chapter 3, Section 5.1](../Ch03_Data-Types-and-Variables/Concepts_Lecture.md#51-common-specifiers)), and `"%.2f %%"` prints `10.71 %`.
 
-- **Integer division pitfall:** `solute / (solvent + solute) * 100` computes 24 / 224 = 0 first and becomes 0. `solute * 100 / (solvent + solute)` becomes 2400 / 224 = 10 and loses the fractional part.
-- **Cast:** In `(double)solute / (solvent + solute) * 100`, the cast applies only to `solute`, but because one side of the division is a `double`, `(solvent + solute)` is also converted to `double` and the division is a floating-point division. 24.0 / 224 × 100 = 10.714.... Casting the whole division, as in `(double)(solute / (solvent + solute))`, converts the 0 produced by the integer division that has already finished, giving 0.0.
-- **Printing `%`:** In a format string, `%` starts a conversion specification, so the character `%` is printed with `%%` ([Chapter 3, Section 5.1](../Ch03_Data-Types-and-Variables/Concepts_Lecture.md#51-common-specifiers)). `"%.2f %%"` prints `10.71 %`.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int solvent;           // mass of the solvent in grams
-    int solute;            // mass of the solute in grams
-    double concentration;  // percent concentration
-
-    printf("용매(g)? ");
-    scanf("%d", &solvent);
-    printf("용질(g)? ");
-    scanf("%d", &solute);
-
-    // the cast makes the division a floating-point division
-    concentration = (double)solute / (solvent + solute) * 100;
-    printf("농도: %.2f %%\n", concentration);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-용매(g)? 200
-용질(g)? 24
-농도: 10.71 %
-```
+> **Caution:** **Integer division and the position of the cast.** `solute / (solvent + solute) * 100` computes 24 / 224 = 0 first and becomes 0, and `solute * 100 / (solvent + solute)` becomes 2400 / 224 = 10 and loses the fractional part. Casting the whole division, as in `(double)(solute / (solvent + solute))`, converts the 0 produced by the integer division that has already finished, giving 0.0.
 
 > **Caution:** Entering 0 for both the solvent and the solute divides 0.0 by 0, so in an IEEE 754 environment the result is `nan` (Not a Number). The mass of the solution is assumed to be greater than 0.
 
@@ -1107,47 +965,9 @@ This assignment is the same computation as the second part of Exercise 2, which 
 
 ### Solution
 
-**Approach:** The discount amount is price × discount rate / 100, and the discounted price is the price minus the discount amount. Compute in `double` with a cast, and make the result in won an integer again with a cast ([Chapter 4, Section 9.2](Concepts_Lecture.md#92-cast-operator)).
+**Approach:** The discount amount is price × discount rate / 100, and the discounted price is the price minus the discount amount. Compute in `double` with a cast, and make the result in won an integer again with a cast ([Chapter 4, Section 9.2](Concepts_Lecture.md#92-cast-operator)). In `(double)price * rate / 100`, both the multiplication and the division are computed in `double`, giving 12000.0 × 25 / 100 = 3000.0, and the outer `(int)` cast discards the fractional part and converts the result to `int`. The discounted price is 12000 - 3000 = 9000, and the `%` in the input prompt is inside the format string of `printf`, so it is written as `%%`.
 
-- **Integer division pitfall:** Writing `rate / 100 * price` computes 25 / 100 = 0 first, so the discount amount is always 0.
-- **Computation:** In `(double)price * rate / 100`, the cast `price` is a `double`, so both the multiplication and the division are computed in `double`. 12000.0 × 25 / 100 = 3000.0. Multiplying two `int` values, the product 2.5 billion for a price of 100 million won and a discount rate of 25% exceeds the maximum `int` value (about 2.1 billion), but computing in `double` avoids such an overflow.
-- **Conversion to won:** The outer `(int)` cast discards the fractional part of the result and converts it to `int`. Assigning a `double` value to an `int` variable without a cast performs the same conversion, but writing the cast makes the intent of discarding the fractional part visible in the code.
-- **Output:** The discounted price is 12000 - 3000 = 9000. The `%` in the input prompt is inside the format string of `printf`, so it is written as `%%`.
-
-**Code:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int price;       // price of the product in won
-    int rate;        // discount rate in percent
-    int discount;    // discount amount in won
-    int sale_price;  // discounted price in won
-
-    printf("제품의 가격? ");
-    scanf("%d", &price);
-    printf("할인율(%%)? ");
-    scanf("%d", &rate);
-
-    // compute in double, then drop the fraction of a won
-    discount = (int)((double)price * rate / 100);
-    sale_price = price - discount;
-    printf("할인가: %d원 (%d원 할인)\n", sale_price, discount);
-
-    return 0;
-}
-```
-
-**Output:**
-
-```text wide-ok
-제품의 가격? 12000
-할인율(%)? 25
-할인가: 9000원 (3000원 할인)
-```
+> **Caution:** **Integer division and `int` overflow.** Writing `rate / 100 * price` computes 25 / 100 = 0 first, so the discount amount is always 0. Also, multiplying two `int` values, the product 2.5 billion for a price of 100 million won and a discount rate of 25% exceeds the maximum `int` value (about 2.1 billion), but computing in `double` avoids such an overflow.
 
 > **Note:** When the discount amount has a fraction of a won, the `(int)` cast discards it. A 15% discount on 9999 won gives a discount amount of 1499 won, not 1499.85 won, and a discounted price of 8500 won. To round instead, add 0.5 before discarding the fractional part, as in `(int)((double)price * rate / 100 + 0.5)`.
 

@@ -24,7 +24,7 @@ This repository archives lecture notes and coursework for the Computer Language 
 
 - `Lecture-Notes/` holds a lecture note and a lab note for each chapter, and Chapters 1-10 also hold exercises made up of textbook problems, lab problems, and original problems, with their solutions.
 - `Coursework/` holds the assignments of Computer Language and Training Ⅰ (`HW01`-`HW10`) and the chapter lab code (`Lab04`-`Lab10`).
-- Units follow the textbook's chapter numbers (`Ch01`-`Ch10`), and `Ch11`-`Ch13` are supplementary units on major C topics that neither course covered. Every document comes as an English (`.md`) and Korean (`.ko.md`) pair.
+- Units follow the textbook's chapter numbers (`Ch01`-`Ch10`); `Ch11`-`Ch13` are supplementary units on major C topics that neither course covered, and `Ch14` is a supplementary unit on using a debugger to stop a C program, inspect its state, and find the cause of a bug. Every document comes as an English (`.md`) and Korean (`.ko.md`) pair.
 
 > **🤖 Use of Generative AI Tools**
 > This course restricts the use of generative AI tools; this repository uses [Claude Code](https://claude.ai/download) for documentation.

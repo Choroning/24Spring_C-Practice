@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-10-27
+> **Last Updated:** 2026-12-20
 >
 > 문제풀이 중심의 C언어 연습, 김용일과 강문설, Ch 1
 
@@ -154,7 +154,7 @@ Hello
 
 ### 2.4 Build Solution in Visual Studio
 
-In Visual Studio (2012 and later), the single command [Build] → [Build Solution] performs compiling, assembling, and linking to produce the executable file ([Chapter 1, Section 3.5](Concepts_Lecture.md#35-integrated-development-environments)). After the build, [Debug] → [Start Without Debugging] runs the executable file.
+In Visual Studio (2012 and later), the single Build Solution command performs compiling, assembling, and linking to produce the executable file ([Chapter 1, Section 3.5](Concepts_Lecture.md#35-integrated-development-environments)). Table 1 matches the output of each step with that of gcc and clang.
 
 | Step | Input | Output (Visual Studio) | Output (gcc, clang) | What it does |
 |:-----|:-----|:-----|:-----|:-----|
@@ -163,7 +163,7 @@ In Visual Studio (2012 and later), the single command [Build] → [Build Solutio
 
 *Table 1. The steps of running a C program and the products of each tool*
 
-> **Note:** If there is a syntax error in the compile step, no object file is produced, and if the linker cannot find a function's definition, no executable file is produced. The kinds of errors and when they are detected are summarized in [Chapter 1, Section 3.3](Concepts_Lecture.md#33-errors).
+If there is a syntax error in the compile step, no object file is produced, and if the linker cannot find a function's definition, no executable file is produced. The kinds of errors and when they are detected are summarized in [Chapter 1, Section 3.3](Concepts_Lecture.md#33-errors).
 
 ---
 

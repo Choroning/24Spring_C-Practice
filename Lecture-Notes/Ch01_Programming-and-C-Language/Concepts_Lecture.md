@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 1
 
@@ -382,7 +382,7 @@ Going through assembly with `-c` produces the object file `hello.o`. The names (
 
 `T` is a symbol whose code is defined in this file, and `U` is an **undefined symbol**, one that is only used here and is defined elsewhere. `hello.c` defines `main`, but `printf` is in the standard library, so the executable is complete only after the linker finds the definition of `printf` in the library and connects it. Even for the same source, the assembly and the object file differ when the CPU differs, which is why Section 1.3 said that a high-level language program must be recompiled to move it to another CPU.
 
-> **Note:** **C/C++ compilers.** Compilers such as GCC, Visual C++, and C++ Builder provide both a C compiler and a C++ compiler, and they compile a source file as C if its extension is `.c` and as C++ if it is `.cpp`. C and C++ are different languages, but because of these compilers they are often used together, so a C program must be saved with the `.c` extension.
+**C/C++ compilers.** Compilers such as GCC, Visual C++, and C++ Builder provide both a C compiler and a C++ compiler, and they compile a source file as C if its extension is `.c` and as C++ if it is `.cpp`. C and C++ are different languages, but because of these compilers they are often used together, so a C program must be saved with the `.c` extension.
 
 ### 3.3 Errors
 
@@ -529,11 +529,11 @@ Printing the intermediate value shows that the sum 245 is correct, so the error 
 
 > **Note:** **Tip on warning options.** Enable all warnings during compilation with `gcc -Wall -Wextra`. The compiler can catch many potential bugs before you even run the program.
 
-A **debugger** is a tool that stops a running program at a chosen point and lets its state be examined. When a **breakpoint** is set on the line to stop at and the program is run in debug mode, execution stops at that line; at that point the values of variables can be inspected, or the program can be executed line by line to follow how the values change. When stepping line by line, one can choose either to pass over a function call as a single step or to enter the function. Visual Studio, Xcode, and Visual Studio Code provide this feature in the editor window, and on the command line `gdb` or `lldb` is used. `printf` debugging requires changing the code but works anywhere, while a debugger can examine many variables at once without changing the code.
+A **debugger** is a tool that stops a running program at a chosen point and lets its state be examined. When a **breakpoint** is set on the line to stop at and the program is run in debug mode, execution stops at that line; at that point the values of variables can be inspected, or the program can be executed line by line to follow how the values change. When stepping line by line, one can choose either to pass over a function call as a single step or to enter the function. Visual Studio, Xcode, and Visual Studio Code provide this feature in the editor window, and on the command line `gdb` or `lldb` is used. `printf` debugging requires changing the code but works anywhere, while a debugger can examine many variables at once without changing the code. The commands of a debugger and examples of their use are covered in [Chapter 14](../Ch14_Inspecting-C-Programs-with-a-Debugger/Concepts_Lecture.md).
 
 ### 3.5 Integrated Development Environments
 
-An **integrated development environment (IDE)** is a development tool that bundles a source code editor, compiler, linker, and debugger into one program. On Windows, Microsoft Visual Studio is widely used; when installing the free Visual Studio Community edition, selecting the "Desktop development with C++" workload installs the C and C++ development tools together.
+An **integrated development environment (IDE)** is a development tool that bundles a source code editor, compiler, linker, and debugger into one program. On Windows, Microsoft Visual Studio is widely used.
 
 | Concept | File | Contents |
 |:--------|:-----|:---------|
@@ -542,13 +542,13 @@ An **integrated development environment (IDE)** is a development tool that bundl
 
 *Table 10. Projects and solutions in Visual Studio*
 
-The steps for making a C program in Visual Studio are: create an empty project, add a source file (`first.c`), write the code, build ([Build] → [Build Solution]), and run ([Debug] → [Start Without Debugging]). Even if "C++ File" is chosen when adding a new item, the file is compiled as C if its name ends in `.c`. The Solution Explorer window shows the list of projects in the solution and the source and header files in each project.
+Because the project decides which source files are compiled and linked with which options, in Visual Studio an empty project is created first, before any source code is written, and a source file (`first.c`) is then added to that project. Even if "C++ File" is chosen when adding a new item, the file is compiled as C if its name ends in `.c`. A single build command compiles and links all the source files of the project, and compile errors are reported with the file name, line number, and error code.
 
-The reason Visual Studio has a project created first, instead of starting with source code, is that the project decides which source files are compiled and linked with which options. The build result appears in the output window, and if there are compile errors, the error list window shows the file name, line number, and error code. Frequently used commands such as Build Solution (F7) and Start Without Debugging (Ctrl+F5) have shortcut keys.
+On the command line, the compile command holds the same information instead of a project file. `cc -Wall -o first first.c` writes the source file to compile, the options, and the name of the executable to make on one line, and when there are several source files, their names are listed as in Section 3.7. A Makefile ([Chapter 12, Section 9.2](../Ch12_File-IO-and-Program-Structure/Concepts_Lecture.md#92-makefile-basics)), which records the list of source files and the options in a file and recompiles only the files that changed, plays the role of a project. The build command of an IDE also runs such compile and link commands internally.
 
 > **Definition:** A **console program** is a program that takes input from the keyboard and prints text to the console (the command prompt or terminal). A Windows desktop application that uses mouse input and graphical output needs a platform library such as the Windows API, but a console program can be written with standard C and the standard library alone.
 
-A program written with standard C and the standard library alone runs as a console program. When a program is run in Visual Studio with [Start Without Debugging], the console window stays open after the program ends, so the output can be checked. To run it outside Visual Studio, enter the path of the built executable (`.exe`) at the command prompt.
+A program written with standard C and the standard library alone runs as a console program. When a program is run in Visual Studio without the debugger, the console window stays open after the program ends, so the output can be checked, and outside the IDE the program is run by entering the path of the built executable at the command prompt or terminal.
 
 ### 3.6 Describing Algorithms
 

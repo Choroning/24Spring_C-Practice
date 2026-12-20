@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 9
 
@@ -56,6 +56,7 @@
 - [Concept Applications](#concept-applications)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
+- [References](#references)
 
 ---
 
@@ -251,7 +252,7 @@ dest[9] = '\0';   // always manually null-terminate after strncpy!
 
 > **Caution:** `strcpy` performs **no bounds checking**. If `dest` is too small, it stores values beyond the allocated memory and corrupts memory, a **buffer overflow** (buffer overrun), which is one of the most dangerous bugs in C. Always ensure `dest` is large enough.
 
-> **Note:** **Safe string functions in Visual Studio.** In the default project settings of Visual Studio 2019 and later, using a function with a buffer overrun risk such as `strcpy` turns the security warning (C4996) into an error, so the code does not compile. Instead, use `errno_t strcpy_s(char *dest, rsize_t destsz, const char *src);`, which also takes the size of the destination array, or turn off the warning by defining `#define _CRT_SECURE_NO_WARNINGS` **before** the statements that include the library headers. `strcat` has a counterpart of the same form, `strcat_s(dest, destsz, src)`. These functions belong to Annex K, which is optional in the C11 standard, so the standard libraries used by gcc and clang do not provide them.
+**`strcpy_s` in Visual Studio.** New Visual Studio projects treat security warning C4996, issued for functions with a buffer overrun risk such as `strcpy` and `strcat`, as an error, so the warning is turned off by defining `#define _CRT_SECURE_NO_WARNINGS` **before** the statements that include the library headers ([Chapter 3 Lab, Section 5.1](../Ch03_Data-Types-and-Variables/Concepts_Lab.md#51-warning-c4996)). The functions the warning recommends, `errno_t strcpy_s(char *dest, rsize_t destsz, const char *src);` and `strcat_s(dest, destsz, src)`, also take the size of the destination array, but they belong to Annex K, which is optional in the C11 standard, so the standard libraries used by gcc and clang do not provide them, and WG14 document N1967 recommended removing Annex K from the standard [1]. Portable code checks the length before copying or uses `snprintf` ([Chapter 13, Section 3.3](../Ch13_Standard-Library-and-Modern-C/Concepts_Lecture.md#33-removed-and-discouraged-functions)).
 
 ### 2.3 `strcmp` / `strncmp`
 
@@ -546,7 +547,7 @@ printf("Hello, %s!\n", name);
 
 ### 4.2 `fgets` / `gets_s`
 
-To read a line of string that contains spaces, use `fgets` or `gets_s`. **`fgets(str, count, stdin)`** reads up to `count - 1` characters or until a newline, whichever comes first. It **includes the newline** `'\n'` in the stored string.
+To read a line of string that contains spaces, use `fgets`. **`fgets(str, count, stdin)`** reads up to `count - 1` characters or until a newline, whichever comes first. It **includes the newline** `'\n'` in the stored string.
 
 ```c wide-ok
 char line[100];
@@ -566,18 +567,13 @@ if (len > 0 && line[len - 1] == '\n') {
 }
 ```
 
-**`gets_s(str, count)`** (C11) reads until a newline but **excludes** `'\n'` from the stored string. `gets_s` belongs to Annex K, which is optional in C11, so Visual Studio provides it but the standard libraries used by gcc and clang do not.
-
-```c
-char line[100];
-gets_s(line, 100);   // reads line without '\n'
-```
+Visual Studio also provides **`gets_s(str, count)`**, which stores the line without the newline. Like `strcpy_s`, this function belongs to Annex K, which is optional in C11, so the standard libraries used by gcc and clang do not have it (Section 2.2).
 
 | Function | Reads Until | Includes `'\n'` | Buffer Overflow Protection |
 |:---------|:------------|:-----------------|:---------------------------|
 | `scanf("%s", ...)` | Whitespace | No | No (use width specifier) |
 | `fgets(str, n, stdin)` | Newline or `n-1` chars | Yes | Yes |
-| `gets_s(str, n)` | Newline | No | Yes |
+| `gets_s(str, n)` (Visual Studio) | Newline | No | Yes |
 
 *Table 8. Comparison of string input functions*
 
@@ -680,6 +676,8 @@ int z = atoi("abc");    // 0  (no valid number found)
 
 > **Key Point:** `atoi`, `atof`, and `atol` skip leading whitespace, read as many valid characters as possible, and stop at the first invalid character. If no valid conversion can be performed, they return `0`.
 
+For this reason `atoi("0")` and `atoi("abc")` both return `0`, so a failed conversion cannot be told apart, and if the number is too large to be represented as an `int`, the behavior is undefined [2]. A string whose value is not guaranteed to be in range, such as user input or file contents, is converted with `strtol`, which allows failures to be checked ([Chapter 12, Section 1.4](../Ch12_File-IO-and-Program-Structure/Concepts_Lecture.md#14-converting-string-arguments-to-numbers)).
+
 ### 5.2 `sscanf` / `sprintf`
 
 **`sscanf(str, format, ...)`** reads formatted data **from a string** (instead of standard input).
@@ -706,7 +704,7 @@ sprintf(result, "x = %d, pi = %.2f", x, pi);
 printf("%s\n", result);   // x = 42, pi = 3.14
 ```
 
-`sscanf` and `sprintf` are the string equivalents of `scanf` and `printf` and are useful for parsing and formatting data within strings. They are often used together with line I/O: a line is read with `gets_s` or `fgets` and values are extracted with `sscanf`, or a string is built with `sprintf` and printed with `puts`. `sprintf` also does not check the size of the destination array, so `snprintf` (C99), which takes the size, is safer.
+`sscanf` and `sprintf` are the string equivalents of `scanf` and `printf` and are useful for parsing and formatting data within strings. They are often used together with line I/O: a line is read with `fgets` and values are extracted with `sscanf`, or a string is built with `sprintf` and printed with `puts`. `sprintf` also does not check the size of the destination array, so `snprintf` (C99), which takes the size, is safer.
 
 ---
 
@@ -1158,3 +1156,12 @@ In the two-dimensional array, every row is 20 bytes, sized for the longest strin
    `name` is a character array, so the function can change its elements, and after the call `name` is `"KIM"`. `"kim"` is a string literal, so in C it compiles without a warning, but if the function tries to change its contents, the behavior is undefined, and the program usually terminates abnormally.
 
    </details>
+
+---
+
+<br>
+
+## References
+
+1. C. O'Donell and M. Sebor, "Field Experience With Annex K: Bounds Checking Interfaces," WG14 N1967, Sep. 2015. https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1967.htm
+2. IEEE and The Open Group, "atoi," in *The Open Group Base Specifications Issue 8*, IEEE Std 1003.1-2024. https://pubs.opengroup.org/onlinepubs/9799919799/functions/atoi.html

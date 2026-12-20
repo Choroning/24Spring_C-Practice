@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > Warming-Up C Programming, 천정아, Ch 3
 
@@ -239,45 +239,7 @@
 
 ### 풀이
 
-**접근 방법:** 한 변의 길이를 a라 하면 정사각형의 넓이는 a × a, 둘레는 4 × a이다. 실행 예시의 입력과 출력이 모두 정수이므로 세 변수를 `int`로 선언한다([3장 1.1절](Concepts_Lecture.ko.md#11-정수형)).
-
-- **입력:** `scanf("%d", &side);`로 정수 하나를 읽는다. `scanf`에는 변수의 주소를 넘겨야 하므로 변수 이름 앞에 `&`를 붙인다([3장 5.3절](Concepts_Lecture.ko.md#53-scanf)).
-- **계산:** `side * side`와 `4 * side`는 `int`끼리의 곱셈이므로 결과도 `int`이다.
-- **출력:** `%d`로 두 값을 10진 정수로 출력한다. 프롬프트 `"한 변의 길이 ? "`는 실행 예시처럼 물음표 앞에 공백을 둔다.
-- **`_CRT_SECURE_NO_WARNINGS`:** Visual Studio는 `scanf`에 보안 경고 C4996을 내고 새 프로젝트의 기본 설정에서는 이를 오류로 처리하므로, 첫 줄에 이 매크로를 정의하여 `scanf`를 쓸 수 있게 한다. 다른 컴파일러에서는 아무 영향이 없다. 이 장의 다른 프로그램도 같은 줄로 시작한다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int side;          // length of one side
-    int area;          // area of the square
-    int perimeter;     // perimeter of the square
-
-    printf("한 변의 길이 ? ");
-    scanf("%d", &side);
-
-    area = side * side;
-    perimeter = 4 * side;
-
-    printf("정사각형의 넓이: %d\n", area);
-    printf("정사각형의 둘레: %d\n", perimeter);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-한 변의 길이 ? 5
-정사각형의 넓이: 25
-정사각형의 둘레: 20
-```
+**접근 방법:** 한 변의 길이를 a라 하면 정사각형의 넓이는 a × a, 둘레는 4 × a이다. 실행 예시의 입력과 출력이 모두 정수이므로 세 변수를 `int`로 선언하고([3장 1.1절](Concepts_Lecture.ko.md#11-정수형)), `scanf("%d", &side);`로 읽은 한 변의 길이로 `side * side`와 `4 * side`를 계산하여 `%d`로 출력한다. 프롬프트 출력, 입력, 계산, 출력으로 이어지는 프로그램의 구조와 첫 줄의 `_CRT_SECURE_NO_WARNINGS`는 [연습 문제 12](#연습-문제-12-직각삼각형의-넓이)의 코드와 같다.
 
 > **주의:** `side * side`는 `int`로 계산되므로, 한 변의 길이가 46341 이상이면 넓이가 `int`의 최댓값 2,147,483,647을 넘는다($46341^2 = 2{,}147{,}488{,}281$). 이는 부호 있는 정수의 산술 오버플로이므로 정의되지 않은 동작이다. 더 큰 값을 다루려면 `long long area = (long long)side * side;`처럼 `long long`으로 계산하고 `%lld`로 출력한다. 또 이 프로그램은 입력을 검사하지 않으므로 음수를 입력하면 넓이는 양수로, 둘레는 음수로 출력된다.
 
@@ -293,46 +255,7 @@ int main(void)
 
 ### 풀이
 
-**접근 방법:** 가로를 w, 세로를 h라 하면 직사각형의 넓이는 w × h, 둘레는 2 × (w + h)이다. 연습 문제 9와 같이 정수형 변수를 쓰고, 프롬프트를 출력한 뒤 `scanf`로 읽는 과정을 가로와 세로에 대해 한 번씩 수행한다.
-
-- **선언:** `int width, height;`처럼 같은 타입의 변수는 콤마로 나열하여 한 번에 선언할 수 있다([3장 3.1절](Concepts_Lecture.ko.md#31-선언과-초기화)).
-- **넓이:** `width * height`는 10 × 20 = 200이다.
-- **둘레:** `2 * (width + height)`는 괄호 안의 덧셈을 먼저 계산하여 2 × 30 = 60이 된다. 괄호 없이 `2 * width + height`로 쓰면 곱셈이 먼저 계산되어 2 × 10 + 20 = 40이 된다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int width, height;     // lengths of the two sides
-    int area, perimeter;
-
-    printf("가로의 길이? ");
-    scanf("%d", &width);
-    printf("세로의 길이? ");
-    scanf("%d", &height);
-
-    area = width * height;
-    perimeter = 2 * (width + height);
-
-    printf("직사각형의 넓이: %d\n", area);
-    printf("직사각형의 둘레: %d\n", perimeter);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-가로의 길이? 10
-세로의 길이? 20
-직사각형의 넓이: 200
-직사각형의 둘레: 60
-```
+**접근 방법:** 가로를 w, 세로를 h라 하면 직사각형의 넓이는 w × h, 둘레는 2 × (w + h)이다. 연습 문제 9와 같이 정수형 변수를 쓰되, `int width, height;`처럼 같은 타입의 변수는 콤마로 나열하여 한 번에 선언할 수 있다([3장 3.1절](Concepts_Lecture.ko.md#31-선언과-초기화)). 둘레는 `2 * (width + height)`로 괄호 안의 덧셈을 먼저 계산하여 2 × 30 = 60이 되며, 괄호 없이 `2 * width + height`로 쓰면 곱셈이 먼저 계산되어 2 × 10 + 20 = 40이 된다.
 
 > **주의:** 연습 문제 9와 마찬가지로 `width * height`가 `int`의 최댓값을 넘으면(예: 50000 × 50000) 정의되지 않은 동작이 되므로, 큰 값을 다루려면 `long long`으로 계산한다.
 
@@ -348,50 +271,7 @@ int main(void)
 
 ### 풀이
 
-**접근 방법:** 질량과 높이는 실수일 수 있고 위치 에너지는 9.8을 곱한 실수이므로 세 변수를 모두 `double`로 선언한다([3장 1.2절](Concepts_Lecture.ko.md#12-실수형)).
-
-- **입력:** `double` 변수를 `scanf`로 읽을 때는 `%lf`를 쓴다. `10`처럼 소수점 없이 입력해도 10.0으로 읽힌다.
-- **계산:** `9.8 * mass * height`에서 `9.8`은 `double` 리터럴이다. 9.8 × 10 × 5 = 490이다.
-- **출력:** `printf`에서는 `double` 값을 `%f`로 출력하며, `%.2f`로 소수점 이하 2자리까지 출력하여 `490.00`을 만든다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    double mass;       // mass in kg
-    double height;     // height in m
-    double energy;     // potential energy in J
-
-    printf("질량(kg)? ");
-    scanf("%lf", &mass);
-    printf("높이(m)? ");
-    scanf("%lf", &height);
-
-    energy = 9.8 * mass * height;
-
-    printf("위치에너지: %.2f J\n", energy);
-
-    return 0;
-}
-```
-
-**실행 결과:** 첫 번째 실행은 실행 예시의 입력이다. 두 번째 실행은 질량과 높이를 실수로 입력한 경우이며, 9.8 × 2.5 × 1.2 = 29.4이다.
-
-```text wide-ok
-질량(kg)? 10
-높이(m)? 5
-위치에너지: 490.00 J
-```
-
-```text wide-ok
-질량(kg)? 2.5
-높이(m)? 1.2
-위치에너지: 29.40 J
-```
+**접근 방법:** 질량과 높이는 실수일 수 있고 위치 에너지는 9.8을 곱한 실수이므로 세 변수를 모두 `double`로 선언한다([3장 1.2절](Concepts_Lecture.ko.md#12-실수형)). `double` 변수는 `scanf`에서 `%lf`로 읽으며 `10`처럼 소수점 없이 입력해도 10.0으로 읽힌다. `9.8 * mass * height`의 `9.8`은 `double` 리터럴이고, 9.8 × 10 × 5 = 490을 `%.2f`로 출력하면 `490.00`이 된다.
 
 > **주의:** `printf`와 달리 `scanf`에서는 `%f`와 `%lf`를 구분해야 한다. `double` 변수를 `%f`로 읽으면 8바이트 변수의 일부에 4바이트 `float`의 비트 패턴을 쓰게 되어 값이 잘못 저장되며, 이는 정의되지 않은 동작이다. gcc와 clang은 `-Wall`에서 이런 형식 불일치를 경고한다.
 
@@ -409,9 +289,10 @@ int main(void)
 
 **접근 방법:** 직각삼각형의 넓이는 밑변 × 높이 ÷ 2이다. 밑변과 높이가 정수여도 넓이는 3 × 7 ÷ 2 = 10.5처럼 소수가 될 수 있으므로, 넓이를 실수형으로 저장하고 나눗셈이 실수 나눗셈이 되게 하는 것이 이 문제의 핵심이다([3장 6절](Concepts_Lecture.ko.md#6-형-변환)).
 
-- **데이터 타입:** 밑변과 높이도 실수로 입력할 수 있게 `double`로 선언하고 `%lf`로 읽는다. `scanf` 하나에 `%lf %lf`를 쓰면 공백으로 구분한 두 값을 한 줄에서 읽는다.
+- **데이터 타입:** 밑변과 높이도 실수로 입력할 수 있게 `double`로 선언하고 `%lf`로 읽는다. `scanf` 하나에 `%lf %lf`를 쓰면 공백으로 구분한 두 값을 한 줄에서 읽는다. `scanf`에는 변수의 주소를 넘겨야 하므로 변수 이름 앞에 `&`를 붙인다([3장 5.3절](Concepts_Lecture.ko.md#53-scanf)).
 - **계산:** `base * height`가 `double`이므로 `/ 2`의 정수 `2`가 `double`로 변환되어 실수 나눗셈이 된다. 21.0 ÷ 2 = 10.5이다.
 - **출력:** `%.2f`로 `10.50`을 출력한다.
+- **`_CRT_SECURE_NO_WARNINGS`:** Visual Studio는 `scanf`에 보안 경고 C4996을 내고 새 프로젝트의 기본 설정에서는 이를 오류로 처리하므로, 첫 줄에 이 매크로를 정의하여 `scanf`를 쓸 수 있게 한다([3장 실습 5.1절](Concepts_Lab.ko.md#51-c4996-경고)). 다른 컴파일러에서는 아무 영향이 없다. 이 장에서 `scanf`를 쓰는 프로그램은 모두 같은 줄로 시작한다.
 
 **코드:**
 
@@ -519,43 +400,7 @@ USD? 150.5
 
 ### 풀이
 
-**접근 방법:** 달러 금액은 원화 ÷ 환율이다. 연습 문제 13과 같이 원화는 `int`로, 환율과 달러는 `double`로 선언한다. 이 문제는 나눗셈이므로 정수 나눗셈이 되지 않게 하는 것이 중요하다.
-
-- **계산:** `krw / rate`는 `rate`가 `double`이므로 `krw`가 `double`로 변환되어 실수 나눗셈이 된다. 500000 ÷ 1210은 약 413.2231이다. 환율까지 `int`로 선언하면 정수 나눗셈이 되어 413이 되고, `413.00`이 출력된다.
-- **출력:** `%.2f`는 소수점 이하 셋째 자리에서 반올림하므로 `413.22`를 출력한다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int krw;           // amount in won
-    double rate;       // won per dollar
-    double usd;        // amount in US dollars
-
-    printf("KRW? ");
-    scanf("%d", &krw);
-    printf("원/달러 환율? ");
-    scanf("%lf", &rate);
-
-    usd = krw / rate;
-
-    printf("KRW %d = USD %.2f\n", krw, usd);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-KRW? 500000
-원/달러 환율? 1210
-KRW 500000 = USD 413.22
-```
+**접근 방법:** 달러 금액은 원화 ÷ 환율이다. 연습 문제 13과 같이 입력하는 금액(원화)은 `int`로, 환율과 결과 금액(달러)은 `double`로 선언하며, 프로그램은 연습 문제 13에서 입력과 결과의 통화를 맞바꾸고 곱셈 `usd * rate`를 나눗셈 `krw / rate`로 바꾼 것과 같다. 이 문제는 나눗셈이므로 정수 나눗셈이 되지 않게 하는 것이 중요하다. `rate`가 `double`이므로 `krw`가 `double`로 변환되어 실수 나눗셈이 되고, 500000 ÷ 1210 ≈ 413.2231을 `%.2f`가 소수점 이하 셋째 자리에서 반올림하여 `413.22`를 출력한다. 환율까지 `int`로 선언하면 정수 나눗셈이 되어 `413.00`이 출력된다.
 
 > **주의:** 환율에 0을 입력하면 0으로 나누게 된다. `rate`가 `double`이므로 이 식은 실수 나눗셈이고, IEEE 754를 따르는 gcc와 clang 환경에서는 결과가 무한대가 되어 다음과 같이 `inf`가 출력된다. 정수를 0으로 나누는 것은 정의되지 않은 동작이며, 0 같은 잘못된 입력은 [5장 2.1절](../Ch05_Control-Statements/Concepts_Lecture.ko.md#21-if)의 `if` 문으로 검사할 수 있다.
 
@@ -577,40 +422,7 @@ KRW 500000 = USD inf
 
 ### 풀이
 
-**접근 방법:** 미터 단위의 길이는 야드 × 0.9144이다. 이 문제의 주제에 맞게 변환 계수 0.9144를 식 안에 리터럴 상수로 직접 쓴다([3장 4.1절](Concepts_Lecture.ko.md#41-리터럴-상수)).
-
-- **데이터 타입:** 실행 예시에서 야드는 `100`처럼 정수로 출력되므로 `int`로, 미터는 소수이므로 `double`로 선언한다.
-- **계산:** 리터럴 `0.9144`의 타입은 `double`이므로 `yard * 0.9144`는 실수 곱셈이다. 100 × 0.9144 = 91.44이다.
-- **출력:** `%f`는 소수점 이하 6자리를 출력하므로 `91.440000`이 된다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    int yard;          // length in yards
-    double meter;      // length in meters
-
-    printf("길이(yd)? ");
-    scanf("%d", &yard);
-
-    meter = yard * 0.9144;     // 1 yd = 0.9144 m
-
-    printf("%d yd = %f m\n", yard, meter);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-길이(yd)? 100
-100 yd = 91.440000 m
-```
+**접근 방법:** 미터 단위의 길이는 야드 × 0.9144이다. 이 문제의 주제에 맞게 변환 계수 0.9144를 식 안에 리터럴 상수로 직접 쓴다([3장 4.1절](Concepts_Lecture.ko.md#41-리터럴-상수)). 실행 예시에 맞게 야드는 `int`로, 미터는 `double`로 선언하며, 리터럴 `0.9144`의 타입이 `double`이므로 `yard * 0.9144`는 실수 곱셈이다. `%f`는 소수점 이하 6자리를 출력하므로 100 × 0.9144 = 91.44는 `91.440000`으로 출력된다.
 
 > **참고:** 리터럴 상수를 직접 쓰면 코드가 짧지만, 같은 값을 여러 곳에서 쓰거나 값의 의미를 드러내야 할 때는 연습 문제 16의 매크로 상수나 연습 문제 17의 `const` 변수 같은 기호 상수를 쓰는 편이 수정하기 쉽고 이해하기 쉽다(연습 문제 6).
 
@@ -626,42 +438,9 @@ int main(void)
 
 ### 풀이
 
-**접근 방법:** `#define CM_PER_INCH 2.54`로 변환 계수에 이름을 붙이고, 센티미터 단위의 길이를 인치 × `CM_PER_INCH`로 구한다([3장 4.2절](Concepts_Lecture.ko.md#42-매크로-상수-define)). 실행 예시가 인치를 `10.00`처럼 소수점 이하 2자리로 출력하므로 인치와 센티미터를 모두 `double`로 선언한다.
+**접근 방법:** `#define CM_PER_INCH 2.54`로 변환 계수에 이름을 붙이고, 센티미터 단위의 길이를 인치 × `CM_PER_INCH`로 구한다([3장 4.2절](Concepts_Lecture.ko.md#42-매크로-상수-define)). 전처리기가 `inch * CM_PER_INCH`를 `inch * 2.54`로 바꾼 뒤 컴파일하므로, 실행할 때의 동작은 리터럴을 직접 쓴 것과 같다. 실행 예시가 인치를 `10.00`처럼 소수점 이하 2자리로 출력하므로 인치와 센티미터를 모두 `double`로 선언하고 `%.2f in = %.2f cm`로 출력한다.
 
-- **매크로 정의:** `#define`문은 전처리기 문장이므로 끝에 세미콜론을 쓰지 않는다. `#define CM_PER_INCH 2.54;`로 쓰면 이 프로그램에서는 `cm = inch * 2.54;;`가 되어 빈 문장이 하나 더 생길 뿐이지만, 연습 문제 7의 13번 줄처럼 식 중간에서 쓰면 문법 오류가 난다.
-- **대치:** 전처리기가 `inch * CM_PER_INCH`를 `inch * 2.54`로 바꾼 뒤 컴파일하므로, 실행할 때의 동작은 리터럴을 직접 쓴 것과 같다.
-- **출력:** `%.2f in = %.2f cm`로 10.00과 25.40을 출력한다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-#define CM_PER_INCH 2.54       // 1 in = 2.54 cm
-
-int main(void)
-{
-    double inch;       // length in inches
-    double cm;         // length in centimeters
-
-    printf("길이(in)? ");
-    scanf("%lf", &inch);
-
-    cm = inch * CM_PER_INCH;
-
-    printf("%.2f in = %.2f cm\n", inch, cm);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-길이(in)? 10
-10.00 in = 25.40 cm
-```
+> **주의:** `#define`문은 전처리기 문장이므로 끝에 세미콜론을 쓰지 않는다. `#define CM_PER_INCH 2.54;`로 쓰면 이 프로그램에서는 `cm = inch * 2.54;;`가 되어 빈 문장이 하나 더 생길 뿐이지만, 연습 문제 7의 13번 줄처럼 식 중간에서 쓰면 문법 오류가 난다.
 
 ---
 
@@ -675,41 +454,7 @@ int main(void)
 
 ### 풀이
 
-**접근 방법:** 기호 상수에는 매크로 상수와 `const` 변수가 있다. 연습 문제 16에서 매크로 상수를 썼으므로 여기서는 `const double PYEONG_PER_SQM = 0.3025;`로 `const` 변수를 쓰고, 평 단위의 면적을 제곱미터 × `PYEONG_PER_SQM`으로 구한다([3장 4.3절](Concepts_Lecture.ko.md#43-const-변수)).
-
-- **`const` 변수:** 선언할 때 초기화해야 하며, 이후 값을 바꾸려 하면 컴파일 에러가 난다. 매크로 상수와 달리 데이터 타입(`double`)이 있어 컴파일러의 타입 검사를 받는다.
-- **이름:** 일반 변수와 구분되도록 기호 상수의 이름은 대문자와 밑줄로 짓는다.
-- **계산과 출력:** 113 × 0.3025 = 34.1825이고, `%.2f`가 소수점 이하 셋째 자리에서 반올림하여 `34.18`을 출력한다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    const double PYEONG_PER_SQM = 0.3025;  // 1 square meter = 0.3025 pyeong
-    double sqm;        // area in square meters
-    double pyeong;     // area in pyeong
-
-    printf("아파트의 면적(제곱미터)? ");
-    scanf("%lf", &sqm);
-
-    pyeong = sqm * PYEONG_PER_SQM;
-
-    printf("%.2f 제곱미터 = %.2f 평\n", sqm, pyeong);
-
-    return 0;
-}
-```
-
-**실행 결과:**
-
-```text wide-ok
-아파트의 면적(제곱미터)? 113
-113.00 제곱미터 = 34.18 평
-```
+**접근 방법:** 기호 상수에는 매크로 상수와 `const` 변수가 있다. 연습 문제 16에서 매크로 상수를 썼으므로 여기서는 `const double PYEONG_PER_SQM = 0.3025;`로 `const` 변수를 쓰고, 평 단위의 면적을 제곱미터 × `PYEONG_PER_SQM`으로 구한다([3장 4.3절](Concepts_Lecture.ko.md#43-const-변수)). `const` 변수는 선언할 때 초기화해야 하고 이후 값을 바꾸려 하면 컴파일 에러가 나며, 일반 변수와 구분되도록 이름을 대문자와 밑줄로 짓는다. 113 × 0.3025 = 34.1825이고, `%.2f`가 소수점 이하 셋째 자리에서 반올림하여 `34.18`을 출력한다.
 
 > **참고:** `const` 변수 대신 `#define PYEONG_PER_SQM 0.3025`로 매크로 상수를 정의해도 실행 결과는 같다. 두 방법은 타입 검사를 받는지, 디버거에서 이름이 보이는지, 이름을 쓸 수 있는 범위가 정의한 곳부터 파일 끝까지인지 블록 안인지에서 다르다([3장 4.3절](Concepts_Lecture.ko.md#43-const-변수)).
 
@@ -725,55 +470,7 @@ int main(void)
 
 ### 풀이
 
-**접근 방법:** 실수 값을 `double` 변수에 `%lf`로 읽고, 결과는 지수 표기 형식 지정자 `%e`로 출력한다([3장 5.1절](Concepts_Lecture.ko.md#51-주요-지정자)).
-
-- **입력:** `scanf`의 `%lf`는 `12.34` 같은 소수 표기와 `1.234e2` 같은 지수 표기를 모두 실수로 읽으므로, 두 표기를 따로 처리할 필요가 없다. `1.234e2`는 $1.234 \times 10^{2}$, 즉 123.4이며, 소스 코드의 실수 리터럴 표기(`5.678e1`)와 같다([3장 4.1절](Concepts_Lecture.ko.md#41-리터럴-상수)).
-- **계산:** `x * x`와 `x * x * x`로 제곱과 세제곱을 구한다. 0.3을 입력하면 제곱은 0.09, 세제곱은 0.027이다.
-- **출력:** `%e`는 값을 `d.dddddde±dd` 형태, 즉 정수 부분 한 자리, 소수점 이하 6자리, 두 자리 이상의 지수로 출력한다. 0.09는 $9 \times 10^{-2}$이므로 `9.000000e-02`가 된다. `%E`를 쓰면 `9.000000E-02`처럼 대문자 `E`로 출력된다.
-
-**코드:**
-
-```c wide-ok
-#define _CRT_SECURE_NO_WARNINGS  // allows scanf in Visual Studio
-#include <stdio.h>
-
-int main(void)
-{
-    double x;          // input value
-    double square, cube;
-
-    printf("실수? ");
-    scanf("%lf", &x);  // accepts both 12.34 and 1.234e2
-
-    square = x * x;
-    cube = x * x * x;
-
-    printf("제곱: %e\n", square);
-    printf("세제곱: %e\n", cube);
-
-    return 0;
-}
-```
-
-**실행 결과:** 첫 번째 실행은 실행 예시의 입력이다. 두 번째와 세 번째 실행은 문제에 나온 소수 표기 12.34와 지수 표기 1.234e2를 입력한 경우이며, 각각 $12.34^2 = 152.2756$, $12.34^3 = 1879.080904$와 $123.4^2 = 15227.56$, $123.4^3 = 1879080.904$가 소수점 이하 6자리로 반올림되어 출력된다.
-
-```text wide-ok
-실수? 3.0e-1
-제곱: 9.000000e-02
-세제곱: 2.700000e-02
-```
-
-```text wide-ok
-실수? 12.34
-제곱: 1.522756e+02
-세제곱: 1.879081e+03
-```
-
-```text wide-ok
-실수? 1.234e2
-제곱: 1.522756e+04
-세제곱: 1.879081e+06
-```
+**접근 방법:** 실수 값을 `double` 변수에 `%lf`로 읽고, 결과는 지수 표기 형식 지정자 `%e`로 출력한다([2장 2.2절](../Ch02_C-Program-Basics/Concepts_Lecture.ko.md#22-printf)). `%lf`는 `12.34` 같은 소수 표기와 `1.234e2`($1.234 \times 10^{2}$) 같은 지수 표기를 모두 실수로 읽으므로 두 표기를 따로 처리할 필요가 없다. `%e`는 값을 `d.dddddde±dd` 형태, 즉 정수 부분 한 자리, 소수점 이하 6자리, 두 자리 이상의 지수로 출력하므로, 0.3의 제곱 0.09는 `9.000000e-02`가 된다. `%E`를 쓰면 `9.000000E-02`처럼 대문자 `E`로 출력된다.
 
 > **주의:** 결과가 `double`의 최댓값(약 $1.8 \times 10^{308}$)을 넘으면 실수형 오버플로가 일어나 무한대가 된다. `1e200`을 입력하면 제곱이 $10^{400}$이 되므로 두 값 모두 `inf`로 출력된다([3장 1.2절의 실수형 오버플로와 언더플로](Concepts_Lecture.ko.md#실수형-오버플로와-언더플로)).
 

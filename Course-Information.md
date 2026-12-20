@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 ## Table of Contents
 
@@ -163,7 +163,7 @@
 | W15 | 6/10 | Ch 10 Structures 2 | 015_컴실습 15주차_2024 (Week 15)<br>Last lecture |
 | W16 | 6/17 | Final Exam | Final exam |
 
-`Ch11`-`Ch13` are supplementary units on major C topics that neither course covered, so they correspond to no week in the progress tables above.
+`Ch11`-`Ch14` are supplementary units on major C topics and on using a debugger, which neither course covered, so they correspond to no week in the progress tables above.
 
 ---
 
@@ -177,3 +177,4 @@
 | Textbook (Computer Language and Training Ⅰ) | Y. Kim and M. Kang, *문제풀이 중심의 C언어 연습*, 2nd ed. Kyowoosa, 1999. |
 | Lecture Slides (Computer Language Ⅰ) | PDF slides for each chapter of the textbook (Chapters 1-10) and lab problems for each chapter (Chapters 4-10) provided by the instructor, and recorded lectures for some weeks |
 | Lecture Slides (Computer Language and Training Ⅰ) | Weekly lecture slides and additional lecture materials provided by the instructor, Visual Studio Community 2022 installation and usage guides, and recorded lectures for some weeks |
+| Supplementary-Unit Reference | The choice of topics in Chapter 14 follows Stanford University's CS107 (<https://web.stanford.edu/class/archive/cs/cs107/cs107.1266/resources/gdb>), University of California, Berkeley's CS 61C (<https://cs61c.org/fa26/labs/lab02/>), and Harvard University's CS50x (<https://cs50.harvard.edu/x/weeks/2/>). Commands and behavior were checked against the LLDB documentation (<https://lldb.llvm.org/>), Debugging with GDB (<https://sourceware.org/gdb/current/onlinedocs/gdb.html/>), and the official documentation listed in the references of Chapter 14. |
