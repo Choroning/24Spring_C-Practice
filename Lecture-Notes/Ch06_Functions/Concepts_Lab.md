@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-29
 >
 > 문제풀이 중심의 C언어 연습, 김용일과 강문설, Ch 7
 

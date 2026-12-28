@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Write a program with `int main(int argc, char *argv[])` that receives, checks, and converts command-line arguments and reports its result through the exit status

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 
 > **학습 목표:**
 > 1. 프로그램의 메모리 영역과 세 가지 저장 기간을 구분하고 지역 변수의 주소를 반환하면 안 되는 이유를 설명할 수 있다
@@ -127,7 +127,7 @@ C11 표준의 저장 기간은 정적, 스레드, 자동, 할당의 네 가지�
 
 > **용어 정의:** **불확정 값(indeterminate value)** 은 표준이 특정 값을 정하지 않아, 그 타입의 임의의 값이거나 어떤 값도 나타내지 않는 표현(트랩 표현)일 수 있는 값이다[1, 3.19.2절]. 초기화하지 않은 자동 변수와 `malloc`이 돌려준 블록의 내용이 여기에 해당하며, 읽어서 사용해서는 안 된다.
 
-**유효 범위**는 소스 코드에서 이름을 쓸 수 있는 구간이고([6장 3.3절](../Ch06_Functions/Concepts_Lecture.ko.md#33-유효-범위-규칙)), 수명은 실행 중에 객체가 존재하는 구간이다. `static` 지역 변수는 유효 범위는 블록 안이지만 수명은 프로그램 전체이므로, [Example_StorageDuration.c](Example_StorageDuration.c)의 `next_ticket`은 호출할 때마다 이전 값을 이어받아 101, 102, 103을 반환한다. `static`의 자세한 규칙은 [12장 8.2절](../Ch12_File-IO-and-Program-Structure/Concepts_Lecture.ko.md#82-static-지역-변수)에서 다룬다.
+**유효 범위**는 소스코드에서 이름을 쓸 수 있는 구간이고([6장 3.3절](../Ch06_Functions/Concepts_Lecture.ko.md#33-유효-범위-규칙)), 수명은 실행 중에 객체가 존재하는 구간이다. `static` 지역 변수는 유효 범위는 블록 안이지만 수명은 프로그램 전체이므로, [Example_StorageDuration.c](Example_StorageDuration.c)의 `next_ticket`은 호출할 때마다 이전 값을 이어받아 101, 102, 103을 반환한다. `static`의 자세한 규칙은 [12장 8.2절](../Ch12_File-IO-and-Program-Structure/Concepts_Lecture.ko.md#82-static-지역-변수)에서 다룬다.
 
 ### 1.3 지역 변수의 주소를 반환하면 안 되는 이유
 

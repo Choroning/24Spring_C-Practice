@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 >
 > Warming-Up C Programming, 천정아, Ch 6
 
@@ -456,7 +456,7 @@ return_type function_name(parameter_list);   // ← semicolon, no body
 
 **원형이 필요한 이유:**
 
-C 컴파일러는 소스 코드를 **위에서 아래로** 읽는다. `main()`이 그 *아래에* 정의된 함수를 호출하면, 컴파일러는 아직 그 함수의 반환형이나 매개변수 타입을 모른다. 원형은 인터페이스를 미리 선언하여 이 문제를 해결한다.
+C 컴파일러는 소스코드를 **위에서 아래로** 읽는다. `main()`이 그 *아래에* 정의된 함수를 호출하면, 컴파일러는 아직 그 함수의 반환형이나 매개변수 타입을 모른다. 원형은 인터페이스를 미리 선언하여 이 문제를 해결한다.
 
 ```c
 #include <stdio.h>
@@ -935,7 +935,7 @@ show: x = 1
 
 *표 15. 같은 이름의 변수가 선택되는 위치*
 
-`show`가 `main`에서 호출되었다고 해서 `main`의 `x`가 보이는 것은 아니다. 유효 범위는 호출 관계가 아니라 소스 코드에서 선언이 놓인 위치로 정해진다. `-Wshadow` 옵션을 주면 Clang은 이런 섀도잉마다 `declaration shadows a variable in the global scope`, `declaration shadows a local variable` 경고를 내므로, 의도하지 않은 섀도잉을 찾을 수 있다.
+`show`가 `main`에서 호출되었다고 해서 `main`의 `x`가 보이는 것은 아니다. 유효 범위는 호출 관계가 아니라 소스코드에서 선언이 놓인 위치로 정해진다. `-Wshadow` 옵션을 주면 Clang은 이런 섀도잉마다 `declaration shadows a variable in the global scope`, `declaration shadows a local variable` 경고를 내므로, 의도하지 않은 섀도잉을 찾을 수 있다.
 
 ### 3.5 호출 스택과 지역 변수의 생성과 소멸
 
