@@ -1,4 +1,4 @@
-# 1장 실습 — 컴퓨터 언어와 C 프로그램의 실행 단계
+# 1장 실습 — 컴퓨터언어와 C 프로그램의 실행 단계
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
