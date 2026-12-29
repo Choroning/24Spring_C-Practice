@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-29
 >
 > Warming-Up C Programming, 천정아, Ch 10
 

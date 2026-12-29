@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-12-17
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Write a function that computes the sum from 0 to the input, including a negative input
